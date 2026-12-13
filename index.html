@@ -48,7 +48,7 @@
       font-family: 'Allura', cursive;
     }
 
-    /* Halo branco sutil no texto cursivo sobreposto ao PORTFOLIO */
+    /* Contorno claro para destacar o texto cursivo */
     .script-overlap {
       text-shadow:
         -2px -2px 0 #FAF8F5,
@@ -58,7 +58,7 @@
          0px  3px 8px rgba(250, 248, 245, 0.85);
     }
 
-    /* Texturas claras de plano de fundo do cabeçalho */
+    	/* Texturas de fundo do cabeçalho */
     .header-texture-paper {
       background-color: #FAF8F5;
       background-image:
@@ -86,7 +86,7 @@
       background-position: 0 0, 13px 13px;
     }
 
-    /* Botão estilo "Text Selection Highlight" da referência */
+    	/* Botão com efeito de seleção de texto */
     .selection-cta {
       position: relative;
       display: inline-flex;
@@ -128,7 +128,7 @@
       background-color: #3B82F6;
     }
 
-    /* Animação suave das pastinhas macOS flutuantes */
+    /* Animação das pastas ao passar o mouse */
     .folder-float {
       transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), filter 0.25s ease;
     }
@@ -137,7 +137,7 @@
       filter: drop-shadow(0 10px 14px rgba(20, 20, 20, 0.14));
     }
 
-    /* Janela estilo macOS da seção Sobre Mim e Cards */
+    	/* Estilo das janelas */
     .mac-window {
       border: 2px solid #141414;
       background: #FFFFFF;
@@ -154,7 +154,7 @@
       box-shadow: 6px 6px 0px #141414;
     }
 
-    /* Linha do Tempo Horizontal — Trajetória & Pesquisa */
+   	/* Estilos da linha do tempo */
     .timeline-subline,
     .timeline-stem,
     .timeline-dot,
@@ -205,7 +205,7 @@
 </head>
 <body class="bg-cream text-ink antialiased selection:bg-[#C8E3FB] selection:text-ink">
 
-  <!-- NAVEGAÇÃO SUPERIOR EDITORIAL -->
+  <!-- Menu de navegação -->
   <nav class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-ink/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
@@ -213,7 +213,7 @@
           ECV
         </button>
 
-        <!-- Links Desktop (Estilo All-Caps Minimalista da Referência) -->
+        	<!-- Links do menu no desktop -->
         <div class="hidden md:flex items-center gap-7">
           <button type="button" onclick="scrollToSection('sobre')" class="text-xs font-bold tracking-[0.12em] uppercase text-ink/85 hover:text-blue-600 transition-colors">Sobre Mim</button>
            <button type="button" onclick="scrollToSection('trajetoriaTitulo')" class="text-xs font-bold tracking-[0.12em] uppercase text-ink/85 hover:text-blue-600 transition-colors">Trajetória</button>
@@ -221,7 +221,7 @@
          <button type="button" onclick="scrollToSection('contato')" class="text-xs font-bold tracking-[0.12em] uppercase text-ink/85 hover:text-blue-600 transition-colors">Contato</button>
         </div>
 
-        <!-- Botão Mobile -->
+        <!-- Botão do menu no celular -->
         <div class="flex md:hidden">
           <button type="button" id="mobileMenuBtn" onclick="toggleMobileMenu()" class="p-2 rounded-lg text-ink hover:bg-black/5 focus:outline-none" aria-label="Abrir menu">
             <i data-lucide="menu" class="w-6 h-6"></i>
@@ -230,7 +230,7 @@
       </div>
     </div>
 
-    <!-- Menu Mobile -->
+    <!-- Menu do celular -->
     <div id="mobileMenu" class="hidden md:hidden bg-[#FAF8F5] border-b border-ink/10 px-4 pt-2 pb-4 space-y-1">
       <button type="button" onclick="scrollToSection('inicio'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 text-xs font-bold uppercase tracking-widest text-ink hover:bg-black/5 rounded-lg">Início</button>
       <button type="button" onclick="scrollToSection('sobre'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 text-xs font-bold uppercase tracking-widest text-ink hover:bg-black/5 rounded-lg">Sobre Mim</button>
@@ -241,10 +241,10 @@
   </nav>
 
   <!-- ======================================================================= -->
-  <!-- HERO HEADER COM ESTÉTICA EDITORIAL + PASTAS MACOS + TEXTURA DE FUNDO   -->
+  	<!-- Apresentação inicial -->
   <!-- ======================================================================= -->
   <header id="inicio" class="relative overflow-hidden border-b border-ink/10 header-texture-paper transition-all duration-300">
-    <!-- Camada opcional sutil de textura arquitetural gerada -->
+    <!-- Imagem de fundo -->
     <div id="headerBgImageWrapper" class="absolute inset-0 pointer-events-none transition-opacity duration-500 opacity-15">
       <img
         src="textura.jpeg"
@@ -254,7 +254,7 @@
     </div>
 
     <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16 lg:pt-10 lg:pb-24">
-      <!-- Seletor discreto de textura do cabeçalho -->
+      <!-- Opções de textura do fundo -->
       <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
         <div class="inline-flex items-center gap-2 text-[11px] font-mono text-ink/70 bg-white/80 px-3 py-1 rounded-full border border-ink/15">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
@@ -269,17 +269,15 @@
         </div>
       </div>
 
-      <!-- Grade Principal do Hero -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
 
-        <!-- COLUNA ESQUERDA: Título Script + PORTFOLIO + CTA Seleção Azul + Ícones -->
+        	<!-- Título e links de contato -->
         <div class="lg:col-span-6 flex flex-col items-center text-center">
           <div class="relative inline-block mb-5 pt-6 sm:pt-8 select-none">
-            <!-- Script cursivo sobreposto -->
+           	<!-- Texto cursivo acima do título -->
             <span class="font-script-editorial script-overlap text-5xl sm:text-6xl md:text-7xl text-ink absolute -top-2 sm:-top-3 left-2 sm:left-4 z-10 -rotate-6 pointer-events-none">
               Software
             </span>
-            <!-- PORTFOLIO gigante condensado -->
             <h1 class="font-display-tight text-[4.5rem] sm:text-[6.2rem] md:text-[7.2rem] text-ink tracking-tight uppercase relative z-0">
               PORTFÓLIO
             </h1>
@@ -296,7 +294,7 @@
             </button>
           </div>
 
-          <!-- Ícones Sociais Monocromáticos (GitHub, LinkedIn, E-mail, Currículo) -->
+          <!-- Links das redes sociais -->
           <div class="flex items-center justify-center gap-6 text-ink">
             <a href="https://www.instagram.com/dailyelisadev/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Perfil Daily no Instagram" class="p-2 rounded-full hover:bg-skybox/70 transition-colors">
               <i data-lucide="instagram" class="w-6 h-6 stroke-[2.2]"></i>
@@ -314,11 +312,10 @@
           </div>
         </div>
 
-        <!-- COLUNA DIREITA: Retrato de Elisa em Fundo Azul Claro + 4 Pastas Pastel Interativas + Cursor -->
+        	<!-- Foto e pastas dos projetos -->
         <div class="lg:col-span-6 flex flex-col items-center justify-center">
           <div class="relative w-full max-w-[360px] sm:max-w-[400px] mx-auto px-6 py-4">
 
-            <!-- Quadrado com a Foto Editorial de Elisa -->
             <div class="relative bg-skybox aspect-square w-full overflow-hidden shadow-sm">
              <img
                 src="foto-hero.jpeg"
@@ -327,7 +324,7 @@
               />
             </div>
 
-            <!-- PASTA 1 (Superior Esquerda - Rosa): pdc_ai4es -->
+            	<!-- Pasta do projeto AI4ES -->
             <button type="button" onclick="openProjectModal('ai4se')" class="folder-float absolute -top-2 -left-1 sm:-left-4 flex flex-col items-center focus:outline-none group" title="Abrir projeto AI4SE / Agente de Requisitos">
               <svg class="w-16 h-14 sm:w-20 sm:h-16 drop-shadow-sm" viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M4 12C4 7.58172 7.58172 4 12 4H29.3726C31.4943 4 33.5291 4.84285 35.0294 6.34315L38.6863 10H68C72.4183 10 76 13.5817 76 18V52C76 56.4183 72.4183 60 68 60H12C7.58172 60 4 56.4183 4 52V12Z" fill="#F9A8D4"/>
@@ -338,7 +335,7 @@
               </span>
             </button>
 
-            <!-- PASTA 2 (Superior Direita - Laranja/Pêssego): pdc_slms -->
+            	<!-- Pasta do projeto SLMs e Multiagentes -->
             <button type="button" onclick="openProjectModal('slm-bfcl')" class="folder-float absolute top-2 -right-1 sm:-right-4 flex flex-col items-center focus:outline-none group" title="Abrir projeto SLMs & Benchmark Lumi">
               <svg class="w-16 h-14 sm:w-20 sm:h-16 drop-shadow-sm" viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M4 12C4 7.58172 7.58172 4 12 4H29.3726C31.4943 4 33.5291 4.84285 35.0294 6.34315L38.6863 10H68C72.4183 10 76 13.5817 76 18V52C76 56.4183 72.4183 60 68 60H12C7.58172 60 4 56.4183 4 52V12Z" fill="#FB923C"/>
@@ -349,7 +346,7 @@
               </span>
             </button>
 
-            <!-- PASTA 3 (Inferior Esquerda - Azul Claro): sidcc -->
+            	<!-- Pasta do SIDCC -->
             <button type="button" onclick="openProjectModal('sidcc')" class="folder-float absolute bottom-14 -left-2 sm:-left-6 flex flex-col items-center focus:outline-none group" title="Abrir projeto SIDCC (Go + PostgreSQL)">
               <svg class="w-16 h-14 sm:w-20 sm:h-16 drop-shadow-sm" viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M4 12C4 7.58172 7.58172 4 12 4H29.3726C31.4943 4 33.5291 4.84285 35.0294 6.34315L38.6863 10H68C72.4183 10 76 13.5817 76 18V52C76 56.4183 72.4183 60 68 60H12C7.58172 60 4 56.4183 4 52V12Z" fill="#93C5FD"/>
@@ -360,7 +357,7 @@
               </span>
             </button>
 
-            <!-- PASTA 4 (Inferior Direita - Verde Lima): kroma -->
+            	<!-- Pasta do Kroma -->
             <button type="button" onclick="openProjectModal('kroma')" class="folder-float absolute bottom-10 -right-2 sm:-right-5 flex flex-col items-center focus:outline-none group" title="Abrir projeto Sistema Kroma">
               <svg class="w-16 h-14 sm:w-20 sm:h-16 drop-shadow-sm" viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M4 12C4 7.58172 7.58172 4 12 4H29.3726C31.4943 4 33.5291 4.84285 35.0294 6.34315L38.6863 10H68C72.4183 10 76 13.5817 76 18V52C76 56.4183 72.4183 60 68 60H12C7.58172 60 4 56.4183 4 52V12Z" fill="#A3E635"/>
@@ -371,12 +368,12 @@
               </span>
             </button>
 
-            <!-- Legenda do Nome + Cursor Retrô Clicando -->
+            	<!-- Nome abaixo da foto -->
             <div class="mt-3 flex items-center justify-center gap-1 relative">
               <span class="text-sm sm:text-base font-extrabold tracking-[0.14em] uppercase text-ink">
                 ELISA CORREIA VISCONDE
               </span>
-              <!-- Cursor Mãozinha Retrô (SVG fiel à estética da foto) -->
+              	<!-- Ícone de cursor -->
               <svg class="w-7 h-7 -mb-4 -ml-1 text-ink shrink-0" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M12 4.5C12 3.12 13.12 2 14.5 2C15.88 2 17 3.12 17 4.5V13.2C17.45 12.95 17.96 12.8 18.5 12.8C19.62 12.8 20.6 13.42 21.11 14.34C21.55 14.12 22.05 14 22.58 14C23.82 14 24.88 14.81 25.25 15.93C25.55 15.81 25.88 15.75 26.22 15.75C27.62 15.75 28.75 16.88 28.75 18.28V22.5C28.75 26.64 25.39 30 21.25 30H16.5C13.68 30 11.22 28.43 9.95 26.12L6.32 19.86C5.64 18.69 6.04 17.19 7.21 16.51C8.35 15.85 9.81 16.21 10.5 17.32L12 19.72V4.5Z" fill="#FFFFFF" stroke="#141414" stroke-width="2" stroke-linejoin="round"/>
               </svg>
@@ -390,18 +387,17 @@
   </header>
 
   <!-- ======================================================================= -->
-  <!-- SEÇÃO 1: SOBRE MIM ("Oi, eu sou a Elisa!") COM JANELA MACOS             -->
+  <!-- Sobre mim -->        -->
   <!-- ======================================================================= -->
   <section id="sobre" class="py-16 lg:py-24 bg-blush border-b border-ink/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
-      <!-- Bloco Superior Inspirado na Referência: Janela macOS à esquerda + Script Bio + Barra Preta de Instituições à direita -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center mb-16">
 
-        <!-- Janela macOS com Foto Editorial de Elisa -->
+        <!-- Foto em uma janela estilo macOS -->
         <div class="lg:col-span-5 flex justify-center">
           <div class="mac-window w-full max-w-[360px] overflow-hidden rounded-sm">
-            <!-- Barra superior preta macOS com bolinhas coloridas -->
+            <!-- Barra superior da janela -->
             <div class="bg-ink px-3.5 py-2.5 flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <span class="w-3 h-3 rounded-full bg-[#FF5F56]"></span>
@@ -410,7 +406,6 @@
               </div>
               <span class="font-mono text-[10px] text-white/70">elisa.png</span>
             </div>
-            <!-- Conteúdo da Janela -->
             <div class="bg-skybox aspect-[4/5] w-full overflow-hidden">
               <img
                 src="foto-sobre.jpeg"
@@ -421,7 +416,7 @@
           </div>
         </div>
 
-        <!-- Apresentação Editorial + Faixa Preta de Afiliações -->
+        	<!-- Apresentação pessoal -->
         <div class="lg:col-span-7 space-y-6">
           <h2 class="font-script-editorial text-5xl sm:text-6xl text-ink leading-none">
             Oi, eu sou a Elisa!
@@ -434,7 +429,7 @@
            Em 2026, fui selecionada como  <strong class="font-bold text-ink">Embaixadora Estudantil do Google</strong>, e estou aproveitando para aprender e trocar muito com a comunidade. Fora do computador, o meu hobby favorito é ler. Um bom livro me recarrega.
           </p>
 
-          <!-- Barra Preta de Instituições / Programas (igual à barra de marcas da referência) -->
+          <!-- Instituições e programas (Barra Preta)-->
           <div class="bg-ink text-white px-6 py-4 flex flex-wrap items-center justify-between gap-4 tracking-wide">
             <div class="flex items-center gap-1.5">
               <span class="font-serif text-lg sm:text-xl font-bold tracking-tight">UFG</span>
@@ -449,7 +444,7 @@
             </div>
           </div>
 
-          <!-- Links rápidos para Currículo -->
+          <!-- Link para o currículo -->
           <div class="flex flex-wrap items-center gap-3 pt-1">
             <a href="https://drive.google.com/file/d/1bGG3ktjMShs-EUeb29Jf_Vq6JuXu4jf_/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold uppercase tracking-wider bg-ink text-white border-[1.5px] border-ink hover:bg-ink/85 transition-colors">
               <i data-lucide="download" class="w-3.5 h-3.5"></i>
@@ -459,7 +454,7 @@
         </div>
       </div>
 
-      <!-- Bloco 1 (Largura Total): Linha do Tempo Horizontal — Trajetória -->
+      <!-- Trajetória profissional -->
       <div id="trajetoriaWrapper" class="timeline-container pt-10 pb-12 border-t border-ink/10 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
@@ -476,17 +471,17 @@
         <!-- Container Horizontal Rolável da Linha do Tempo -->
         <div class="bg-white border-[1.5px] border-ink p-5 sm:p-6 shadow-[4px_4px_0px_rgba(20,20,20,0.12)] overflow-x-auto" role="region" aria-label="Linha do tempo horizontal de Trajetória e Pesquisa">
           <div id="timelineCanvas" class="relative min-w-[680px] select-none">
-            <!-- Renderizado dinamicamente a partir de TRAJETORIA_DATA -->
+            <!-- Preenchido pelo JavaScript (Linha 737)-->
           </div>
         </div>
 
-        <!-- Cards de Descrição Sincronizados por Cor (Legenda) -->
+        <!-- Cards das atividades -->
         <div id="timelineCards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <!-- Renderizado dinamicamente a partir de TRAJETORIA_DATA -->
+          <!-- Preenchido pelo JavaScript -->
         </div>
       </div>
 
-      <!-- Bloco 2 (Largura Total): Stack & Competências -->
+      	<!-- Habilidades e competências -->
       <div class="pt-10 border-t border-ink/10 space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
@@ -510,12 +505,11 @@
   </section>
 
   <!-- ======================================================================= -->
-  <!-- SEÇÃO 2: PROJETOS EM DESTAQUE ("MEUS PROJETOS" — ESTILO EDITORIAL)      -->
+	<!-- Projetos -->
   <!-- ======================================================================= -->
   <section id="projetos" class="py-16 lg:py-24 bg-cream border-b border-ink/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
-      <!-- Cabeçalho Centralizado Gigante (igual ao "MY WORK INCLUDES" da foto) -->
       <div class="text-center max-w-2xl mx-auto mb-10">
         <h2 class="font-display-tight text-4xl sm:text-6xl uppercase text-ink tracking-tight">
           MEUS PROJETOS
@@ -525,7 +519,7 @@
         </p>
       </div>
 
-      <!-- Barra de Filtros e Busca -->
+      <!-- Filtros e busca de projetos -->
       <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-10">
         <div class="flex flex-wrap justify-center gap-2" id="projectCategoryTabs">
           <button type="button" onclick="setProjectCategory('all')" data-proj-cat="all" class="px-4 py-2 text-xs font-bold uppercase tracking-wider bg-ink text-white border-[1.5px] border-ink transition-all">
@@ -554,14 +548,14 @@
         </div>
       </div>
 
-      <!-- Grid Editorial de Projetos (3 colunas com molduras estilo referência) -->
+      <!-- Lista de projetos -->
       <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
     </div>
   </section>
 
 
   <!-- ======================================================================= -->
-  <!-- SEÇÃO 5: CONTATO                                                        -->
+  	<!-- Contato -->                                                       -->
   <!-- ======================================================================= -->
   <section id="contato" class="py-16 lg:py-24 bg-blush">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -574,7 +568,7 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <!-- Cartões Diretos -->
+        	<!-- Links de contato -->
         <div class="lg:col-span-6 space-y-4">
           <div class="p-5 bg-white border-[1.5px] border-ink flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
@@ -638,7 +632,7 @@
           </div>
         </div>
 
-        <!-- Formulário Rápido -->
+        	<!-- Formulário de contato -->
         <div class="lg:col-span-6 mac-window overflow-hidden">
           <div class="bg-ink px-4 py-2.5 flex items-center justify-between">
             <div class="flex items-center gap-2">
@@ -707,7 +701,7 @@
     </div>
   </footer>
 
-  <!-- MODAL DE DETALHES DO PROJETO -->
+  <!-- Janela de detalhes do projeto -->
   <div id="projectModal" class="fixed inset-0 z-50 hidden bg-ink/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="mac-window max-w-2xl w-full max-h-[88vh] overflow-hidden flex flex-col">
       <div class="bg-ink px-4 py-2.5 flex items-center justify-between shrink-0">
@@ -725,7 +719,7 @@
     </div>
   </div>
 
-  <!-- TOAST -->
+  <!-- Aviso de confirmação -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-ink text-white px-4 py-3 border border-white/20 shadow-xl text-xs font-mono flex items-center gap-2">
     <span class="w-2 h-2 rounded-full bg-[#BEF264]"></span>
     <span id="toastMessage">Ação concluída!</span>
@@ -733,7 +727,7 @@
 
   <script>
     // =========================================================================
-    // 0. DADOS EDITÁVEIS DA LINHA DO TEMPO (TRAJETÓRIA & PESQUISA)
+    	// Dados da trajetória profissional
     // =========================================================================
     // Para adicionar ou alterar atividades, edite apenas este array.
     // A escala de anos, as trilhas simultâneas e as posições são calculadas automaticamente.
@@ -742,7 +736,7 @@
         titulo: 'Pesquisadora PDC — SLMs e Sistemas Multiagentes (CEIA/UFG)',
         descricao: 'Pesquisa em SLMs, sistemas multiagentes (ReAct e MCP) em arquiteturas abertas e governança de dados sob a LGPD.',
         inicio: 2026,
-        fim: 'atual', // "atual" renderiza seta de continuidade + selo ATUAL (estendendo até 2027)
+        fim: 'atual', fim: 'atual', // Use "atual" para atividades em andamento.
         cor: '#FDBA74',
         badge: '2026–2027'
       },
@@ -905,7 +899,7 @@
     let currentProjectSearch = '';
 
     // =========================================================================
-    // 2. NAVEGAÇÃO & TEXTURA DO CABEÇALHO
+    	// Navegação e opções de textura
     // =========================================================================
     function scrollToSection(id) {
       if (id === 'inicio') {
@@ -953,7 +947,7 @@
     }
 
     // =========================================================================
-    // 3. HABILIDADES (SOBRE MIM)
+    // Habilidades e filtros
     // =========================================================================
     function filterSkills(category) {
       currentSkillCategory = category;
@@ -984,7 +978,7 @@
 }
 
     // =========================================================================
-    // 4. PROJETOS EM DESTAQUE + MODAL
+    // Projetos e janela de detalhes
     // =========================================================================
     function setProjectCategory(category) {
       currentProjectCategory = category;
@@ -1029,7 +1023,7 @@
       container.innerHTML = filtered.map(proj => `
         <article class="editorial-card flex flex-col justify-between overflow-hidden">
           <div>
-            <!-- Moldura Visual Editorial no topo do card (inspirada nos 3 quadros da referência) -->
+            	<!-- Capa do projeto -->
             <div class="border-b-[1.5px] border-ink p-4 relative" style="background-color: ${proj.accentBg};">
               <div class="flex items-center justify-between mb-3">
                 <span class="px-2 py-0.5 bg-white border border-ink text-[10px] font-mono font-bold uppercase text-ink">${proj.folderTag}</span>
@@ -1048,7 +1042,7 @@
               </div>
             </div>
 
-            <!-- Corpo Editorial do Card -->
+            <!-- Informações do projeto -->
             <div class="p-5">
               <h3 class="text-sm sm:text-base font-extrabold uppercase tracking-wide text-ink leading-snug mb-1.5">
                 ${proj.title}
@@ -1134,7 +1128,12 @@
       `;
 
       modal.classList.remove('hidden');
-      if (window.lucide) window.lucide.createIcons();
+
+requestAnimationFrame(() => {
+  content.scrollTop = 0;
+});
+
+if (window.lucide) window.lucide.createIcons();
     }
 
     function closeProjectModal() {
@@ -1144,7 +1143,7 @@
 
 
     // =========================================================================
-    // 7. CONTATO & UTILITÁRIOS
+    // Formulário de contato e funções auxiliares
     // =========================================================================
     function showToast(message) {
       const toast = document.getElementById('toast');
@@ -1223,7 +1222,7 @@
     });
 
     // =========================================================================
-    // 2B. LINHA DO TEMPO HORIZONTAL — CÁLCULO DE ESCALA, TRILHAS E INTERAÇÃO
+    	// Montagem e interação da linha do tempo
     // =========================================================================
     function setTimelineHighlight(index, isLockToggle) {
       const wrapper = document.getElementById('trajetoriaWrapper');
@@ -1274,13 +1273,13 @@
       const cardsEl = document.getElementById('timelineCards');
       if (!canvas || !cardsEl || !Array.isArray(TRAJETORIA_DATA) || TRAJETORIA_DATA.length === 0) return;
 
-      // 1) Normalização de datas e cálculo de duração visual
+      // Prepara as datas e calcula a duração de cada atividade
       const normalized = TRAJETORIA_DATA.map((item, idx) => {
         const emAndamento = String(item.fim).toLowerCase() === 'atual';
         const inicioNum = Number(item.inicio);
         let fimNum = emAndamento ? Math.max(inicioNum + 1, 2027) : Number(item.fim);
         if (isNaN(fimNum) || fimNum < inicioNum) fimNum = inicioNum;
-        // Atividades de 1 único ano (ex.: 2026–2026) recebem extensão mínima proporcional de 0.78 ano
+        // Garante que atividades do mesmo ano tenham uma barra visível
         const fimVisual = (fimNum === inicioNum) ? (inicioNum + 0.78) : fimNum;
         return {
           ...item,
@@ -1292,24 +1291,24 @@
         };
       });
 
-      // 2) Escala automática de anos
+      // Define o intervalo de anos exibido
       const anoMin = Math.floor(Math.min(...normalized.map(i => i.inicioVisual)));
       const anoMax = Math.ceil(Math.max(...normalized.map(i => i.fimVisual)));
-      const amplitude = Math.max(1, (anoMax - anoMin) + 0.65); // respiro à direita antes da seta
+      const amplitude = Math.max(1, (anoMax - anoMin) + 0.65); // // espaço antes da seta
       const padLeft = 3;   // 3% de margem esquerda
       const usableW = 92;  // 92% de largura útil
 
       const toPercent = (yearVal) => padLeft + ((yearVal - anoMin) / amplitude) * usableW;
 
-      // 3) Alocação automática em trilhas sem sobreposição (Interval Packing guloso)
-      // Ordena por início crescente; em empate, maior duração primeiro para ficar mais perto do eixo
+      // Alocação automática em trilhas sem sobreposição (Interval Packing guloso)
+      // Ordena pela data de início e prioriza as atividades mais longas em caso de empate.
       const ordered = [...normalized].sort((a, b) => {
         if (a.inicioVisual !== b.inicioVisual) return a.inicioVisual - b.inicioVisual;
         return b.duracao - a.duracao;
       });
 
       const trackEnds = [];
-      const minGap = 0.14; // folga horizontal mínima entre atividades na mesma trilha
+      const minGap = 0.14; // altura horizontal mínima entre atividades na mesma trilha
       ordered.forEach(item => {
         let assignedTrack = -1;
         for (let t = 0; t < trackEnds.length; t++) {
@@ -1328,11 +1327,11 @@
       });
 
       const numTracks = Math.max(1, trackEnds.length);
-      const trackStep = 48; // altura por trilha em px
-      const axisY = numTracks * trackStep + 22; // posição Y do eixo principal pontilhado
+      const trackStep = 48; // altura de cada linha em px
+      const axisY = numTracks * trackStep + 22; // posição vertical do eixo principal pontilhado
       const totalHeight = axisY + 46; // espaço abaixo para os anos
 
-      // 4) Marcações de anos no eixo
+      // Cria as marcações dos anos
       const years = [];
       for (let y = anoMin; y <= anoMax; y++) years.push(y);
 
@@ -1346,7 +1345,7 @@
         `;
       }).join('');
 
-      // 5) Sublinhas de duração, hastes verticais e pontos marcadores no eixo
+      // Desenha as barras e suas conexões com o eixo
       const sublinesHtml = ordered.map(item => {
         const leftPct = toPercent(item.inicioVisual);
         const widthPct = Math.max(8, ((item.fimVisual - item.inicioVisual) / amplitude) * usableW);
@@ -1359,21 +1358,21 @@
         const ariaDesc = `${item.titulo}, ${item.badge} (${statusText}). Pressione Enter para destacar.`;
 
         return `
-          <!-- Haste vertical ligando a sublinha ao eixo pontilhado -->
+          	<!-- Linha que conecta a atividade ao eixo -->
           <div
             data-tl-idx="${item.idx}"
             class="timeline-stem absolute pointer-events-none"
             style="left: ${leftPct}%; top: ${stemTop}px; height: ${stemHeight}px; width: 2px; background-color: #141414;"
           ></div>
 
-          <!-- Marcador circular colorido sobre o eixo principal -->
+          <!-- Marcador de início da atividade -->
           <div
             data-tl-idx="${item.idx}"
             class="timeline-dot absolute -translate-x-1/2 -translate-y-1/2 pointer-events-none rounded-full"
             style="left: ${leftPct}%; top: ${axisY}px; width: 14px; height: 14px; background-color: ${item.cor}; border: 2px solid #141414; z-index: 15;"
           ></div>
 
-          <!-- Sublinha proporcional de duração (focável e interativa) -->
+          <!-- Barra que representa a duração da atividade -->
           <div
             role="button"
             tabindex="0"
@@ -1400,7 +1399,7 @@
 
       canvas.style.height = totalHeight + 'px';
       canvas.innerHTML = `
-        <!-- Eixo principal pontilhado com seta na ponta direita -->
+        	<!-- Eixo principal da linha do tempo -->
         <div class="absolute left-0 right-2 flex items-center pointer-events-none" style="top: ${axisY - 1}px; z-index: 10;">
           <div class="w-full border-t-2 border-dashed border-ink"></div>
           <svg class="w-3.5 h-3.5 text-ink -ml-1 shrink-0" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
@@ -1412,7 +1411,7 @@
         ${sublinesHtml}
       `;
 
-      // 6) Cards de descrição sincronizados por cor (ordem original do array)
+      // Cria os cards na ordem original da lista
       cardsEl.innerHTML = normalized.map(item => {
         const statusText = item.emAndamento ? 'em andamento' : `período ${item.badge}`;
         const ariaDesc = `${item.titulo}, ${statusText}. ${item.descricao}`;
@@ -1431,7 +1430,7 @@
             onkeydown="handleTimelineKeydown(event, ${item.idx})"
             class="timeline-card bg-white border-[1.5px] border-ink/85 flex flex-col cursor-pointer shadow-[3px_3px_0px_rgba(20,20,20,0.08)]"
           >
-            <!-- Faixa de cor vinculada à sublinha -->
+            <!-- Cor correspondente à atividade -->
             <div class="h-2.5 w-full border-b-[1.5px] border-ink" style="background-color: ${item.cor};"></div>
             <div class="p-4 flex-1 flex flex-col">
               <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
