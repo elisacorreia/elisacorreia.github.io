@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elisa Correia Visconde | Portfólio de Engenharia de Software</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Anton&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Anton', 'Impact', 'sans-serif'],
+            script: ['Allura', 'cursive'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            cream: '#FAF8F5',
+            blush: '#F9F3F2',
+            ink: '#141414',
+            skybox: '#C6E2FA',
+            selectblue: '#3B82F6',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #FAF8F5;
+      color: #141414;
+      overflow-x: hidden;
+    }
+
+    .font-display-tight {
+      font-family: 'Anton', Impact, sans-serif;
+      letter-spacing: 0.015em;
+      line-height: 0.92;
+    }
+
+    .font-script-editorial {
+      font-family: 'Allura', cursive;
+    }
+
+    /* Halo branco sutil no texto cursivo sobreposto ao PORTFOLIO */
+    .script-overlap {
+      text-shadow:
+        -2px -2px 0 #FAF8F5,
+         2px -2px 0 #FAF8F5,
+        -2px  2px 0 #FAF8F5,
+         2px  2px 0 #FAF8F5,
+         0px  3px 8px rgba(250, 248, 245, 0.85);
+    }
+
+    /* Texturas claras de plano de fundo do cabeçalho */
+    .header-texture-paper {
+      background-color: #FAF8F5;
+      background-image:
+        radial-gradient(rgba(20, 20, 20, 0.045) 1px, transparent 1px),
+        radial-gradient(circle at 18% 22%, rgba(198, 226, 250, 0.38) 0%, transparent 48%),
+        radial-gradient(circle at 82% 25%, rgba(249, 168, 212, 0.16) 0%, transparent 45%);
+      background-size: 24px 24px, 100% 100%, 100% 100%;
+    }
+
+    .header-texture-grid {
+      background-color: #FAF8F5;
+      background-image:
+        linear-gradient(to right, rgba(20, 20, 20, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 20, 20, 0.045) 1px, transparent 1px),
+        radial-gradient(circle at 75% 25%, rgba(198, 226, 250, 0.35) 0%, transparent 50%);
+      background-size: 32px 32px, 32px 32px, 100% 100%;
+    }
+
+    .header-texture-dots {
+      background-color: #FAF8F5;
+      background-image:
+        radial-gradient(rgba(59, 130, 246, 0.18) 1.25px, transparent 1.25px),
+        radial-gradient(rgba(20, 20, 20, 0.07) 1.25px, #FAF8F5 1.25px);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+    }
+
+    /* Botão estilo "Text Selection Highlight" da referência */
+    .selection-cta {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #C8E3FB;
+      color: #141414;
+      padding: 0.55rem 2.1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      border-left: 2.5px solid #3B82F6;
+      border-right: 2.5px solid #3B82F6;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+    .selection-cta:hover {
+      background-color: #B4D8F9;
+      transform: translateY(-1px);
+    }
+    .selection-cta::before {
+      content: "";
+      position: absolute;
+      top: -11px;
+      left: -5.5px;
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      background-color: #3B82F6;
+    }
+    .selection-cta::after {
+      content: "";
+      position: absolute;
+      bottom: -11px;
+      right: -5.5px;
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      background-color: #3B82F6;
+    }
+
+    /* Animação suave das pastinhas macOS flutuantes */
+    .folder-float {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), filter 0.25s ease;
+    }
+    .folder-float:hover {
+      transform: translateY(-5px) scale(1.06);
+      filter: drop-shadow(0 10px 14px rgba(20, 20, 20, 0.14));
+    }
+
+    /* Janela estilo macOS da seção Sobre Mim e Cards */
+    .mac-window {
+      border: 2px solid #141414;
+      background: #FFFFFF;
+      box-shadow: 6px 6px 0px rgba(20, 20, 20, 0.08);
+    }
+
+    .editorial-card {
+      border: 1.5px solid #141414;
+      background: #FFFFFF;
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease;
+    }
+    .editorial-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 6px 6px 0px #141414;
+    }
+
+    /* Linha do Tempo Horizontal — Trajetória & Pesquisa */
+    .timeline-subline,
+    .timeline-stem,
+    .timeline-dot,
+    .timeline-card {
+      transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .timeline-subline {
+      border: 1.5px solid #141414;
+      box-shadow: 3px 3px 0px rgba(20, 20, 20, 0.85);
+    }
+    .timeline-subline:focus-visible,
+    .timeline-card:focus-visible {
+      outline: 2.5px solid #2563EB;
+      outline-offset: 2px;
+    }
+    .timeline-container.has-active .timeline-subline:not(.is-active),
+    .timeline-container.has-active .timeline-stem:not(.is-active),
+    .timeline-container.has-active .timeline-dot:not(.is-active),
+    .timeline-container.has-active .timeline-card:not(.is-active) {
+      opacity: 0.32;
+    }
+    .timeline-container.has-active .timeline-subline.is-active {
+      transform: translateY(-2px);
+      box-shadow: 5px 5px 0px #141414;
+      z-index: 30;
+    }
+    .timeline-container.has-active .timeline-card.is-active {
+      transform: translateY(-3px);
+      box-shadow: 5px 5px 0px #141414;
+      border-color: #141414;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="bg-cream text-ink antialiased selection:bg-[#C8E3FB] selection:text-ink">
+
+  <!-- NAVEGAÇÃO SUPERIOR EDITORIAL -->
+  <nav class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-ink/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <button type="button" onclick="scrollToSection('inicio')" class="text-sm sm:text-base font-extrabold tracking-[0.12em] uppercase text-ink hover:opacity-75 transition-opacity focus:outline-none">
+          ECV
+        </button>
+
+        <!-- Links Desktop (Estilo All-Caps Minimalista da Referência) -->
+        <div class="hidden md:flex items-center gap-7">
+          <button type="button" onclick="scrollToSection('sobre')" class="text-xs font-bold tracking-[0.12em] uppercase text-ink/85 hover:text-blue-600 transition-colors">Sobre Mim</button>
+           <button type="button" onclick="scrollToSection('trajetoriaTitulo')" class="text-xs font-bold tracking-[0.12em] uppercase text-ink/85 hover:text-blue-600 transition-colors">Trajetória</button>
+          <button type="button" onclick="scrollToSection('projetos')" class="text-xs font-bold tracking-[0.12em] uppercase text-ink/85 hover:text-blue-600 transition-colors">Projetos</button>
+         <button type="button" onclick="scrollToSection('contato')" class="text-xs font-bold tracking-[0.12em] uppercase text-ink/85 hover:text-blue-600 transition-colors">Contato</button>
+        </div>
+
+        <!-- Botão Mobile -->
+        <div class="flex md:hidden">
+          <button type="button" id="mobileMenuBtn" onclick="toggleMobileMenu()" class="p-2 rounded-lg text-ink hover:bg-black/5 focus:outline-none" aria-label="Abrir menu">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobileMenu" class="hidden md:hidden bg-[#FAF8F5] border-b border-ink/10 px-4 pt-2 pb-4 space-y-1">
+      <button type="button" onclick="scrollToSection('inicio'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 text-xs font-bold uppercase tracking-widest text-ink hover:bg-black/5 rounded-lg">Início</button>
+      <button type="button" onclick="scrollToSection('sobre'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 text-xs font-bold uppercase tracking-widest text-ink hover:bg-black/5 rounded-lg">Sobre Mim</button>
+      <button type="button" onclick="scrollToSection('trajetoriaTitulo'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 text-xs font-bold uppercase tracking-widest text-ink hover:bg-black/5 rounded-lg">Trajetória</button>
+      <button type="button" onclick="scrollToSection('projetos'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 text-xs font-bold uppercase tracking-widest text-ink hover:bg-black/5 rounded-lg">Projetos</button>
+      <button type="button" onclick="scrollToSection('contato'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 text-xs font-bold uppercase tracking-widest text-ink hover:bg-black/5 rounded-lg">Contato</button>
+    </div>
+  </nav>
+
+  <!-- ======================================================================= -->
+  <!-- HERO HEADER COM ESTÉTICA EDITORIAL + PASTAS MACOS + TEXTURA DE FUNDO   -->
+  <!-- ======================================================================= -->
+  <header id="inicio" class="relative overflow-hidden border-b border-ink/10 header-texture-paper transition-all duration-300">
+    <!-- Camada opcional sutil de textura arquitetural gerada -->
+    <div id="headerBgImageWrapper" class="absolute inset-0 pointer-events-none transition-opacity duration-500 opacity-15">
+      <img
+        src="textura.jpeg"
+        alt="Textura de fundo clara"
+        class="w-full h-full object-cover object-center max-w-full"
+      />
+    </div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16 lg:pt-10 lg:pb-24">
+      <!-- Seletor discreto de textura do cabeçalho -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+        <div class="inline-flex items-center gap-2 text-[11px] font-mono text-ink/70 bg-white/80 px-3 py-1 rounded-full border border-ink/15">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>Aberta a oportunidades</span>
+        </div>
+
+        <div class="inline-flex items-center gap-1 bg-white/85 border border-ink/15 rounded-full p-1 text-[11px]">
+          <span class="text-ink/60 font-medium pl-2 pr-1">Textura:</span>
+          <button type="button" id="texBtn-paper" onclick="setHeaderTexture('paper')" class="px-2.5 py-0.5 rounded-full font-bold bg-ink text-white transition-all">Editorial</button>
+          <button type="button" id="texBtn-grid" onclick="setHeaderTexture('grid')" class="px-2.5 py-0.5 rounded-full font-medium text-ink/75 hover:bg-black/5 transition-all">Grade</button>
+          <button type="button" id="texBtn-dots" onclick="setHeaderTexture('dots')" class="px-2.5 py-0.5 rounded-full font-medium text-ink/75 hover:bg-black/5 transition-all">Pontos</button>
+        </div>
+      </div>
+
+      <!-- Grade Principal do Hero -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+        <!-- COLUNA ESQUERDA: Título Script + PORTFOLIO + CTA Seleção Azul + Ícones -->
+        <div class="lg:col-span-6 flex flex-col items-center text-center">
+          <div class="relative inline-block mb-5 pt-6 sm:pt-8 select-none">
+            <!-- Script cursivo sobreposto -->
+            <span class="font-script-editorial script-overlap text-5xl sm:text-6xl md:text-7xl text-ink absolute -top-2 sm:-top-3 left-2 sm:left-4 z-10 -rotate-6 pointer-events-none">
+              Software
+            </span>
+            <!-- PORTFOLIO gigante condensado -->
+            <h1 class="font-display-tight text-[4.5rem] sm:text-[6.2rem] md:text-[7.2rem] text-ink tracking-tight uppercase relative z-0">
+              PORTFÓLIO
+            </h1>
+          </div>
+
+          <p class="text-sm sm:text-base text-ink/80 max-w-md leading-relaxed mb-8 font-medium">
+           Entre layouts bem cuidados e sistemas inteligentes, aqui moram os projetos que mais me divertiram construir.
+           <strong class="block text-center font-bold text-ink">Vem explorar!</strong>
+          </p>
+          <!-- Botão estilo destaque de seleção de texto em azul claro -->
+          <div class="mb-7">
+            <button type="button" onclick="scrollToSection('contato')" class="selection-cta cursor-pointer">
+              VAMOS CONECTAR
+            </button>
+          </div>
+
+          <!-- Ícones Sociais Monocromáticos (GitHub, LinkedIn, E-mail, Currículo) -->
+          <div class="flex items-center justify-center gap-6 text-ink">
+            <a href="https://www.instagram.com/dailyelisadev/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Perfil Daily no Instagram" class="p-2 rounded-full hover:bg-skybox/70 transition-colors">
+              <i data-lucide="instagram" class="w-6 h-6 stroke-[2.2]"></i>
+            </a>
+            <a href="https://github.com/elisacorreia" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub (@elisacorreia)" class="p-2 rounded-full hover:bg-skybox/70 transition-colors">
+              <i data-lucide="github" class="w-6 h-6 stroke-[2.2]"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/elisa-correia-visconde" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn (Elisa Correia Visconde)" class="p-2 rounded-full hover:bg-skybox/70 transition-colors">
+              <i data-lucide="linkedin" class="w-6 h-6 stroke-[2.2]"></i>
+            </a>
+            <a href="mailto:elisa.correia.visconde@gmail.com" aria-label="E-mail" title="E-mail (elisa.correia.visconde@gmail.com)" class="p-2 rounded-full hover:bg-skybox/70 transition-colors">
+              <i data-lucide="mail" class="w-6 h-6 stroke-[2.2]"></i>
+            </a>
+            
+          </div>
+        </div>
+
+        <!-- COLUNA DIREITA: Retrato de Elisa em Fundo Azul Claro + 4 Pastas Pastel Interativas + Cursor -->
+        <div class="lg:col-span-6 flex flex-col items-center justify-center">
+          <div class="relative w-full max-w-[360px] sm:max-w-[400px] mx-auto px-6 py-4">
+
+            <!-- Quadrado com a Foto Editorial de Elisa -->
+            <div class="relative bg-skybox aspect-square w-full overflow-hidden shadow-sm">
+             <img
+                src="foto-hero.jpeg"
+                alt="Elisa Correia Visconde - Retrato Editorial"
+                class="w-full h-full object-cover object-top max-w-full"
+              />
+            </div>
+
+            <!-- PASTA 1 (Superior Esquerda - Rosa): pdc_ai4es -->
+            <button type="button" onclick="openProjectModal('ai4se')" class="folder-float absolute -top-2 -left-1 sm:-left-4 flex flex-col items-center focus:outline-none group" title="Abrir projeto AI4SE / Agente de Requisitos">
+              <svg class="w-16 h-14 sm:w-20 sm:h-16 drop-shadow-sm" viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 12C4 7.58172 7.58172 4 12 4H29.3726C31.4943 4 33.5291 4.84285 35.0294 6.34315L38.6863 10H68C72.4183 10 76 13.5817 76 18V52C76 56.4183 72.4183 60 68 60H12C7.58172 60 4 56.4183 4 52V12Z" fill="#F9A8D4"/>
+                <path d="M4 20C4 16.6863 6.68629 14 10 14H70C73.3137 14 76 16.6863 76 20V52C76 56.4183 72.4183 60 68 60H12C7.58172 60 4 56.4183 4 52V20Z" fill="#FBCFE8" fill-opacity="0.65"/>
+              </svg>
+              <span class="mt-0.5 px-2 py-0.5 rounded bg-white/90 text-[10px] font-mono font-bold text-ink shadow-sm border border-ink/10 group-hover:bg-ink group-hover:text-white transition-colors">
+                pdc_ai4es
+              </span>
+            </button>
+
+            <!-- PASTA 2 (Superior Direita - Laranja/Pêssego): pdc_slms -->
+            <button type="button" onclick="openProjectModal('slm-bfcl')" class="folder-float absolute top-2 -right-1 sm:-right-4 flex flex-col items-center focus:outline-none group" title="Abrir projeto SLMs & Benchmark Lumi">
+              <svg class="w-16 h-14 sm:w-20 sm:h-16 drop-shadow-sm" viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 12C4 7.58172 7.58172 4 12 4H29.3726C31.4943 4 33.5291 4.84285 35.0294 6.34315L38.6863 10H68C72.4183 10 76 13.5817 76 18V52C76 56.4183 72.4183 60 68 60H12C7.58172 60 4 56.4183 4 52V12Z" fill="#FB923C"/>
+                <path d="M4 20C4 16.6863 6.68629 14 10 14H70C73.3137 14 76 16.6863 76 20V52C76 56.4183 72.4183 60 68 60H12C7.58172 60 4 56.4183 4 52V20Z" fill="#FDBA74" fill-opacity="0.72"/>
+              </svg>
+              <span class="mt-0.5 px-2 py-0.5 rounded bg-white/90 text-[10px] font-mono font-bold text-ink shadow-sm border border-ink/10 group-hover:bg-ink group-hover:text-white transition-colors">
+                pdc_slms
+              </span>
+            </button>
+
+            <!-- PASTA 3 (Inferior Esquerda - Azul Claro): sidcc -->
+            <button type="button" onclick="openProjectModal('sidcc')" class="folder-float absolute bottom-14 -left-2 sm:-left-6 flex flex-col items-center focus:outline-none group" title="Abrir projeto SIDCC (Go + PostgreSQL)">
+              <svg class="w-16 h-14 sm:w-20 sm:h-16 drop-shadow-sm" viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 12C4 7.58172 7.58172 4 12 4H29.3726C31.4943 4 33.5291 4.84285 35.0294 6.34315L38.6863 10H68C72.4183 10 76 13.5817 76 18V52C76 56.4183 72.4183 60 68 60H12C7.58172 60 4 56.4183 4 52V12Z" fill="#93C5FD"/>
+                <path d="M4 20C4 16.6863 6.68629 14 10 14H70C73.3137 14 76 16.6863 76 20V52C76 56.4183 72.4183 60 68 60H12C7.58172 60 4 56.4183 4 52V20Z" fill="#BFDBFE" fill-opacity="0.72"/>
+              </svg>
+              <span class="mt-0.5 px-2 py-0.5 rounded bg-white/90 text-[10px] font-mono font-bold text-ink shadow-sm border border-ink/10 group-hover:bg-ink group-hover:text-white transition-colors">
+                sidcc
+              </span>
+            </button>
+
+            <!-- PASTA 4 (Inferior Direita - Verde Lima): kroma -->
+            <button type="button" onclick="openProjectModal('kroma')" class="folder-float absolute bottom-10 -right-2 sm:-right-5 flex flex-col items-center focus:outline-none group" title="Abrir projeto Sistema Kroma">
+              <svg class="w-16 h-14 sm:w-20 sm:h-16 drop-shadow-sm" viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 12C4 7.58172 7.58172 4 12 4H29.3726C31.4943 4 33.5291 4.84285 35.0294 6.34315L38.6863 10H68C72.4183 10 76 13.5817 76 18V52C76 56.4183 72.4183 60 68 60H12C7.58172 60 4 56.4183 4 52V12Z" fill="#A3E635"/>
+                <path d="M4 20C4 16.6863 6.68629 14 10 14H70C73.3137 14 76 16.6863 76 20V52C76 56.4183 72.4183 60 68 60H12C7.58172 60 4 56.4183 4 52V20Z" fill="#D9F99D" fill-opacity="0.72"/>
+              </svg>
+              <span class="mt-0.5 px-2 py-0.5 rounded bg-white/90 text-[10px] font-mono font-bold text-ink shadow-sm border border-ink/10 group-hover:bg-ink group-hover:text-white transition-colors">
+                kroma
+              </span>
+            </button>
+
+            <!-- Legenda do Nome + Cursor Retrô Clicando -->
+            <div class="mt-3 flex items-center justify-center gap-1 relative">
+              <span class="text-sm sm:text-base font-extrabold tracking-[0.14em] uppercase text-ink">
+                ELISA CORREIA VISCONDE
+              </span>
+              <!-- Cursor Mãozinha Retrô (SVG fiel à estética da foto) -->
+              <svg class="w-7 h-7 -mb-4 -ml-1 text-ink shrink-0" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 4.5C12 3.12 13.12 2 14.5 2C15.88 2 17 3.12 17 4.5V13.2C17.45 12.95 17.96 12.8 18.5 12.8C19.62 12.8 20.6 13.42 21.11 14.34C21.55 14.12 22.05 14 22.58 14C23.82 14 24.88 14.81 25.25 15.93C25.55 15.81 25.88 15.75 26.22 15.75C27.62 15.75 28.75 16.88 28.75 18.28V22.5C28.75 26.64 25.39 30 21.25 30H16.5C13.68 30 11.22 28.43 9.95 26.12L6.32 19.86C5.64 18.69 6.04 17.19 7.21 16.51C8.35 15.85 9.81 16.21 10.5 17.32L12 19.72V4.5Z" fill="#FFFFFF" stroke="#141414" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <p class="text-[11px] font-mono text-ink/55 mt-1">Clique nas pastas coloridas para abrir os projetos</p>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- SEÇÃO 1: SOBRE MIM ("Oi, eu sou a Elisa!") COM JANELA MACOS             -->
+  <!-- ======================================================================= -->
+  <section id="sobre" class="py-16 lg:py-24 bg-blush border-b border-ink/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Bloco Superior Inspirado na Referência: Janela macOS à esquerda + Script Bio + Barra Preta de Instituições à direita -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center mb-16">
+
+        <!-- Janela macOS com Foto Editorial de Elisa -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="mac-window w-full max-w-[360px] overflow-hidden rounded-sm">
+            <!-- Barra superior preta macOS com bolinhas coloridas -->
+            <div class="bg-ink px-3.5 py-2.5 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-[#FF5F56]"></span>
+                <span class="w-3 h-3 rounded-full bg-[#FFBD2E]"></span>
+                <span class="w-3 h-3 rounded-full bg-[#27C93F]"></span>
+              </div>
+              <span class="font-mono text-[10px] text-white/70">elisa.png</span>
+            </div>
+            <!-- Conteúdo da Janela -->
+            <div class="bg-skybox aspect-[4/5] w-full overflow-hidden">
+              <img
+                src="foto-sobre.jpeg"
+                alt="Elisa Correia Visconde com notebook em estúdio"
+                class="w-full h-full object-cover object-top max-w-full"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Apresentação Editorial + Faixa Preta de Afiliações -->
+        <div class="lg:col-span-7 space-y-6">
+          <h2 class="font-script-editorial text-5xl sm:text-6xl text-ink leading-none">
+            Oi, eu sou a Elisa!
+          </h2>
+
+          <p class="text-base sm:text-lg text-ink/85 leading-relaxed">
+            Estudante de  <strong class="font-bold text-ink">Engenharia de Software</strong> na UFG e pesquisadora no  <strong class="font-bold text-ink">CEIA/UFG</strong>. Amo design de sites e passo um tempo feliz ajustando  <strong class="font-bold text-ink">HTML </strong>e  <strong class="font-bold text-ink">CSS</strong> até tudo ficar do jeito que imaginei, mas também me encanto com o universo de  <strong class="font-bold text-ink">dados</strong> e  <strong class="font-bold text-ink">IA</strong>. Gosto de estar nos dois lados: o que a pessoa vê na tela e o que acontece por trás dela.          </p>
+
+          <p class="text-base sm:text-lg text-ink/85 leading-relaxed">
+           Em 2026, fui selecionada como  <strong class="font-bold text-ink">Embaixadora Estudantil do Google</strong>, e estou aproveitando para aprender e trocar muito com a comunidade. Fora do computador, o meu hobby favorito é ler. Um bom livro me recarrega.
+          </p>
+
+          <!-- Barra Preta de Instituições / Programas (igual à barra de marcas da referência) -->
+          <div class="bg-ink text-white px-6 py-4 flex flex-wrap items-center justify-between gap-4 tracking-wide">
+            <div class="flex items-center gap-1.5">
+              <span class="font-serif text-lg sm:text-xl font-bold tracking-tight">UFG</span>
+              <span class="text-[11px] font-mono text-white/70 uppercase">INF</span>
+            </div>
+            <div class="text-sm sm:text-base font-extrabold tracking-[0.16em] uppercase">
+              CEIA<span class="font-light text-white/75">/UFG</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-sm sm:text-base font-semibold">
+              <span class="font-bold text-skybox">G</span>
+              <span>Google Student Ambassador 2026</span>
+            </div>
+          </div>
+
+          <!-- Links rápidos para Currículo -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="https://drive.google.com/file/d/1bGG3ktjMShs-EUeb29Jf_Vq6JuXu4jf_/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold uppercase tracking-wider bg-ink text-white border-[1.5px] border-ink hover:bg-ink/85 transition-colors">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Currículo (PDF)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bloco 1 (Largura Total): Linha do Tempo Horizontal — Trajetória -->
+      <div id="trajetoriaWrapper" class="timeline-container pt-10 pb-12 border-t border-ink/10 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h3 id="trajetoriaTitulo" class="font-display-tight text-2xl sm:text-3xl uppercase text-ink scroll-mt-28">Trajetória Profissional</h3>            <p class="text-xs text-ink/70 mt-1">
+              Passe o mouse, foque pelo teclado ou toque em qualquer sublinha ou card para destacar a atividade correspondente.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 text-[11px] font-mono text-ink/65">
+            <span class="inline-block w-3 h-0.5 border-t-2 border-dashed border-ink"></span>
+            <span>Escala proporcional · Arraste lateralmente no celular</span>
+          </div>
+        </div>
+
+        <!-- Container Horizontal Rolável da Linha do Tempo -->
+        <div class="bg-white border-[1.5px] border-ink p-5 sm:p-6 shadow-[4px_4px_0px_rgba(20,20,20,0.12)] overflow-x-auto" role="region" aria-label="Linha do tempo horizontal de Trajetória e Pesquisa">
+          <div id="timelineCanvas" class="relative min-w-[680px] select-none">
+            <!-- Renderizado dinamicamente a partir de TRAJETORIA_DATA -->
+          </div>
+        </div>
+
+        <!-- Cards de Descrição Sincronizados por Cor (Legenda) -->
+        <div id="timelineCards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Renderizado dinamicamente a partir de TRAJETORIA_DATA -->
+        </div>
+      </div>
+
+      <!-- Bloco 2 (Largura Total): Stack & Competências -->
+      <div class="pt-10 border-t border-ink/10 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-display-tight text-2xl sm:text-3xl uppercase text-ink">Stack &amp; Competências</h3>
+            <span class="text-xs font-mono text-ink/60">PT-BR Nativo · Inglês B1/B2 </span>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5" id="skillFilters">
+  <button type="button" onclick="filterSkills('all')" data-skill-btn="all" class="px-3 py-1.5 text-xs font-bold uppercase tracking-wider bg-ink text-white border border-ink transition-all">Todas</button>
+  <button type="button" onclick="filterSkills('linguagens')" data-skill-btn="linguagens" class="px-3 py-1.5 text-xs font-semibold uppercase tracking-wider bg-white text-ink border border-ink/30 hover:border-ink transition-all">Linguagens</button>
+  <button type="button" onclick="filterSkills('web')" data-skill-btn="web" class="px-3 py-1.5 text-xs font-semibold uppercase tracking-wider bg-white text-ink border border-ink/30 hover:border-ink transition-all">Web</button>
+  <button type="button" onclick="filterSkills('ia')" data-skill-btn="ia" class="px-3 py-1.5 text-xs font-semibold uppercase tracking-wider bg-white text-ink border border-ink/30 hover:border-ink transition-all">Dados &amp; IA</button>
+  <button type="button" onclick="filterSkills('engenharia')" data-skill-btn="engenharia" class="px-3 py-1.5 text-xs font-semibold uppercase tracking-wider bg-white text-ink border border-ink/30 hover:border-ink transition-all">Engenharia de Software</button>
+</div>
+        </div>
+
+        <div id="skillsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- SEÇÃO 2: PROJETOS EM DESTAQUE ("MEUS PROJETOS" — ESTILO EDITORIAL)      -->
+  <!-- ======================================================================= -->
+  <section id="projetos" class="py-16 lg:py-24 bg-cream border-b border-ink/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Cabeçalho Centralizado Gigante (igual ao "MY WORK INCLUDES" da foto) -->
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <h2 class="font-display-tight text-4xl sm:text-6xl uppercase text-ink tracking-tight">
+          MEUS PROJETOS
+        </h2>
+        <p class="text-sm text-ink/75 mt-3">
+                   Projetos em Engenharia de Software, Pesquisa em IA e Desenvolvimento Full Stack, com links diretos para código e documentação.
+        </p>
+      </div>
+
+      <!-- Barra de Filtros e Busca -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-10">
+        <div class="flex flex-wrap justify-center gap-2" id="projectCategoryTabs">
+          <button type="button" onclick="setProjectCategory('all')" data-proj-cat="all" class="px-4 py-2 text-xs font-bold uppercase tracking-wider bg-ink text-white border-[1.5px] border-ink transition-all">
+            Todos (5)
+          </button>
+          <button type="button" onclick="setProjectCategory('ia')" data-proj-cat="ia" class="px-4 py-2 text-xs font-bold uppercase tracking-wider bg-white text-ink border-[1.5px] border-ink/30 hover:border-ink transition-all">
+            IA &amp; Multiagentes (2)
+          </button>
+          <button type="button" onclick="setProjectCategory('dados')" data-proj-cat="dados" class="px-4 py-2 text-xs font-bold uppercase tracking-wider bg-white text-ink border-[1.5px] border-ink/30 hover:border-ink transition-all">
+            Dados (2)
+          </button>
+          <button type="button" onclick="setProjectCategory('fullstack')" data-proj-cat="fullstack" class="px-4 py-2 text-xs font-bold uppercase tracking-wider bg-white text-ink border-[1.5px] border-ink/30 hover:border-ink transition-all">
+            Desenvolvimento (2)
+          </button>
+        </div>
+
+        <div class="relative w-full md:w-64">
+          <i data-lucide="search" class="w-4 h-4 text-ink/50 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input
+            type="text"
+            id="projectSearchInput"
+            oninput="handleProjectSearch(this.value)"
+            placeholder="Buscar projeto, norma, stack..."
+            class="w-full pl-9 pr-3 py-2 text-xs bg-white border-[1.5px] border-ink/30 focus:border-ink text-ink placeholder-ink/45 focus:outline-none"
+          />
+        </div>
+      </div>
+
+      <!-- Grid Editorial de Projetos (3 colunas com molduras estilo referência) -->
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    </div>
+  </section>
+
+
+  <!-- ======================================================================= -->
+  <!-- SEÇÃO 5: CONTATO                                                        -->
+  <!-- ======================================================================= -->
+  <section id="contato" class="py-16 lg:py-24 bg-blush">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="font-script-editorial text-4xl text-ink block leading-none mb-1">Vamos conversar?</span>
+        <h2 class="font-display-tight text-4xl sm:text-6xl uppercase text-ink">CONTATO</h2>
+        <p class="text-sm text-ink/75 mt-3">
+          Aberta para oportunidades de estágio em Engenharia de Software, pesquisa aplicada em IA Agêntica, projetos Full Stack e iniciativas estudantis.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Cartões Diretos -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="p-5 bg-white border-[1.5px] border-ink flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-mono uppercase tracking-wider text-ink/55">E-mail Principal</span>
+              <a href="mailto:elisa.correia.visconde@gmail.com" class="block text-sm sm:text-base font-bold text-ink hover:text-blue-600 break-all mt-0.5">
+                elisa.correia.visconde@gmail.com
+              </a>
+
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="copyText('elisa.correia.visconde@gmail.com', 'E-mail copiado!')" class="px-3 py-1.5 text-xs font-bold uppercase tracking-wider bg-cream border border-ink/40 hover:border-ink transition-colors">
+                Copiar
+              </button>
+              <a href="mailto:elisa.correia.visconde@gmail.com" class="px-3 py-1.5 text-xs font-bold uppercase tracking-wider bg-ink text-white border border-ink hover:bg-ink/85 transition-colors">
+                Enviar
+              </a>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="https://github.com/elisacorreia" target="_blank" rel="noopener noreferrer" class="p-4 bg-white border-[1.5px] border-ink hover:bg-skybox/40 transition-colors flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <i data-lucide="github" class="w-5 h-5 text-ink"></i>
+                <div>
+                  <div class="text-[10px] font-mono uppercase text-ink/55">GitHub</div>
+                  <div class="text-xs font-bold text-ink">@elisacorreia</div>
+                </div>
+              </div>
+              <span class="font-bold text-sm">↗</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/elisa-correia-visconde" target="_blank" rel="noopener noreferrer" class="p-4 bg-white border-[1.5px] border-ink hover:bg-skybox/40 transition-colors flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <i data-lucide="linkedin" class="w-5 h-5 text-ink"></i>
+                <div>
+                  <div class="text-[10px] font-mono uppercase text-ink/55">LinkedIn</div>
+                  <div class="text-xs font-bold text-ink">Elisa Correia Visconde</div>
+                </div>
+              </div>
+              <span class="font-bold text-sm">↗</span>
+            </a>
+
+            <a href="https://www.instagram.com/dailyelisadev/" target="_blank" rel="noopener noreferrer" class="sm:col-span-2 p-4 bg-white border-[1.5px] border-ink hover:bg-skybox/40 transition-colors flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <i data-lucide="instagram" class="w-5 h-5 text-ink"></i>
+                <div>
+                  <div class="text-[10px] font-mono uppercase text-ink/55">Instagram</div>
+                  <div class="text-xs font-bold text-ink">@dailyelisadev</div>
+                </div>
+              </div>
+              <span class="font-bold text-sm">↗</span>
+            </a>
+          </div>
+
+          <div class="p-4 bg-skybox/60 border-[1.5px] border-ink flex flex-wrap items-center justify-between gap-3">
+            <div class="text-xs text-ink">
+              <strong class="font-bold uppercase tracking-wider block">Registro Acadêmico</strong>
+              <span class="font-mono text-[11px]">Bacharelado em Engenharia de Software - ID Lattes: 5617613496109707</span>
+            </div>
+          
+          </div>
+        </div>
+
+        <!-- Formulário Rápido -->
+        <div class="lg:col-span-6 mac-window overflow-hidden">
+          <div class="bg-ink px-4 py-2.5 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#FF5F56]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#27C93F]"></span>
+              <span class="ml-2 font-mono text-[11px] text-white/85">nova_mensagem.txt</span>
+            </div>
+          </div>
+
+          <form id="contactForm" onsubmit="handleContactSubmit(event)" class="p-6 bg-white space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="senderName" class="block text-[11px] font-bold uppercase tracking-wider text-ink/75 mb-1">Seu Nome</label>
+                <input type="text" id="senderName" required placeholder="Ex.: Ana Silva" class="w-full px-3 py-2 text-xs bg-cream border border-ink/30 focus:border-ink text-ink focus:outline-none" />
+              </div>
+              <div>
+                <label for="senderOrg" class="block text-[11px] font-bold uppercase tracking-wider text-ink/75 mb-1">Empresa / Instituição</label>
+                <input type="text" id="senderOrg" placeholder="Ex.: Tech Corp / UFG" class="w-full px-3 py-2 text-xs bg-cream border border-ink/30 focus:border-ink text-ink focus:outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label for="contactTopic" class="block text-[11px] font-bold uppercase tracking-wider text-ink/75 mb-1">Assunto</label>
+              <select id="contactTopic" onchange="updateTemplateMessage()" class="w-full px-3 py-2 text-xs bg-cream border border-ink/30 focus:border-ink text-ink focus:outline-none">
+                <option value="Oportunidade de Estágio / Júnior ">Oportunidade de Estágio / Júnior </option>
+                <option value="Pesquisa Aplicada (CEIA/UFG)">Pesquisa Aplicada (CEIA/UFG)</option>
+                <option value="Colaboração em Projeto">Colaboração em Projeto</option>
+                <option value="Convite — Embaixadores Estudantis do Google / Gemini">Convite — Embaixadores Estudantis do Google / Gemini</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="contactBody" class="block text-[11px] font-bold uppercase tracking-wider text-ink/75 mb-1">Mensagem</label>
+              <textarea id="contactBody" rows="4" required class="w-full px-3 py-2 text-xs bg-cream border border-ink/30 focus:border-ink text-ink focus:outline-none leading-relaxed">Olá Elisa! Vi seu portfólio de Engenharia de Software e seus projetos no CEIA/UFG e gostaria de conversar sobre uma oportunidade na área.</textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button type="submit" class="px-5 py-2.5 text-xs font-bold uppercase tracking-wider bg-ink text-white border border-ink hover:bg-ink/85 transition-colors inline-flex items-center gap-2">
+                <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                <span>Abrir no E-mail</span>
+              </button>
+              <button type="button" onclick="copyPreparedMessage()" class="px-4 py-2.5 text-xs font-bold uppercase tracking-wider bg-skybox text-ink border border-ink hover:bg-[#b4d8f9] transition-colors inline-flex items-center gap-2">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Copiar Mensagem</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer class="bg-ink text-white/75 py-8 border-t border-ink">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="font-bold tracking-[0.12em] uppercase text-white">
+        ELISA CORREIA VISCONDE <span class="font-normal text-white/60">· Engenharia de Software (UFG)</span>
+      </div>
+      <div class="flex items-center gap-5 uppercase tracking-wider font-semibold text-[11px]">
+        <a href="https://www.instagram.com/dailyelisadev/" target="_blank" rel="noopener noreferrer" class="hover:text-skybox transition-colors">Instagram</a>
+        <a href="https://github.com/elisacorreia" target="_blank" rel="noopener noreferrer" class="hover:text-skybox transition-colors">GitHub</a>
+        <a href="https://www.linkedin.com/in/elisa-correia-visconde" target="_blank" rel="noopener noreferrer" class="hover:text-skybox transition-colors">LinkedIn</a>
+        <a href="https://drive.google.com/file/d/1bGG3ktjMShs-EUeb29Jf_Vq6JuXu4jf_/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="hover:text-skybox transition-colors">Currículo Drive</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DE DETALHES DO PROJETO -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden bg-ink/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="mac-window max-w-2xl w-full max-h-[88vh] overflow-hidden flex flex-col">
+      <div class="bg-ink px-4 py-2.5 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#FF5F56]"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#27C93F]"></span>
+          <span class="ml-2 font-mono text-[11px] text-white/80">detalhes_projeto.md</span>
+        </div>
+        <button type="button" onclick="closeProjectModal()" class="text-white/80 hover:text-white p-1" aria-label="Fechar modal">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="projectModalContent" class="p-6 sm:p-7 bg-white overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-ink text-white px-4 py-3 border border-white/20 shadow-xl text-xs font-mono flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-[#BEF264]"></span>
+    <span id="toastMessage">Ação concluída!</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 0. DADOS EDITÁVEIS DA LINHA DO TEMPO (TRAJETÓRIA & PESQUISA)
+    // =========================================================================
+    // Para adicionar ou alterar atividades, edite apenas este array.
+    // A escala de anos, as trilhas simultâneas e as posições são calculadas automaticamente.
+    const TRAJETORIA_DATA = [
+      {
+        titulo: 'Pesquisadora PDC — SLMs e Sistemas Multiagentes (CEIA/UFG)',
+        descricao: 'Pesquisa em SLMs, sistemas multiagentes (ReAct e MCP) em arquiteturas abertas e governança de dados sob a LGPD.',
+        inicio: 2026,
+        fim: 'atual', // "atual" renderiza seta de continuidade + selo ATUAL (estendendo até 2027)
+        cor: '#FDBA74',
+        badge: '2026–2027'
+      },
+      {
+        titulo: 'Pesquisadora PDC — AI4ES (CEIA/UFG)',
+        descricao: 'Agente de Requisitos modular em Google ADK e FastAPI que automatiza a geração de requisitos e rastreabilidade em um pipeline multiagente de software.',
+        inicio: 2025,
+        fim: 2026,
+        cor: '#F9A8D4',
+        badge: '2025–2026'
+      },
+      {
+        titulo: 'Embaixadora Estudantil do Google',
+        descricao: 'Programa nacional de liderança e capacitação prática em Google Gemini para formar referências universitárias em IA.',
+        inicio: 2026,
+        fim: 2026,
+        cor: '#BEF264',
+        badge: '2026'
+      },
+      {
+        titulo: 'Bacharelado em Engenharia de Software — UFG',
+        descricao: 'Primeiro curso de Engenharia de Software do Brasil, unindo base teórica e projetos práticos em desenvolvimento e gestão de software.',
+        inicio: 2025,
+        fim: 2029,
+        cor: '#C6E2FA',
+        badge: '2025–2029'
+      }
+     
+    ];
+
+    let lockedTimelineIndex = null;
+
+    const SKILLS_DATA = [
+  { category: 'linguagens', title: 'Linguagens', subtitle: 'Python, Go, Java, C e C++' },
+  { category: 'web', title: 'Front-end', subtitle: 'HTML, CSS, JavaScript e Figma' },
+  { category: 'web', title: 'Back-end & APIs', subtitle: 'Go, FastAPI e APIs REST' },
+  { category: 'web', title: 'Bancos de dados', subtitle: 'PostgreSQL, SQLite e modelagem MER/DER' },
+  { category: 'ia', title: 'IA & Agentes', subtitle: 'Google ADK, sistemas multiagentes e prompting' },
+  { category: 'ia', title: 'Avaliação de modelos', subtitle: 'Benchmarks de LLMs e SLMs, LLM-as-a-Judge, BFCL-pt e IFEval' },
+  { category: 'engenharia', title: 'Requisitos & Qualidade', subtitle: 'ISO 29148, casos de uso, histórias de usuário e rastreabilidade' },
+  { category: 'engenharia', title: 'Arquitetura & Modelagem', subtitle: 'UML, BPMN, PlantUML e Design Patterns' },
+  { category: 'engenharia', title: 'Ferramentas', subtitle: 'Git/GitHub, Google Workspace e Pacote Office' }
+];
+
+    const PROJECTS_DATA = [
+      {
+        id: 'ai4se',
+        folderTag: 'pdc_ai4es',
+        accentBg: '#FBCFE8',
+        metricLabel: 'Agente para ES',
+        title: 'PDC · AI4ES — Agente de Requisitos',
+        category: 'ia',
+        categoryLabel: 'IA Agêntica & Requisitos',
+        period: '2025 – 2026',
+        institution: 'CEIA/UFG',
+        summary: 'Desenvolvimento do Agente de Requisitos modular no Google ADK integrado via FastAPI ao pipeline multiagente (Requisitos, Design, Codificação e Testes), gerando HUs, RFs, RNFs, Matriz de Rastreabilidade e Doubt Artifacts.',
+        highlights: [
+          'Desenvolvimento do system prompt do agente de requisitos e definição do agente de acordo com arquitetura estabelecida pela equipe.',
+          'Elaboração de exemplos de few-shot para as etapas do processo de requisição.',
+          'Implementação do artefato de Matriz de Rastreabilidade (MTR) no Agente de Requisitos.'
+        ],
+        tech: ['Python', 'Google ADK', 'FastAPI', 'Agente Orquestrador'],
+        links: [
+          { label: 'Prompt e Few-shots', url: 'https://github.com/PDC-ESIA/AI4ES/pull/212', type: 'Pull Request' },
+          { label: 'Matriz de Rastreabilidade', url: 'https://github.com/PDC-ESIA/AI4ES/pull/350', type: 'Pull Request' },
+          { label: 'Repositório do Projeto', url: 'https://github.com/PDC-ESIA/AI4ES', type: 'GitHub' },
+        ]
+      },
+      {
+        id: 'slm-bfcl',
+        folderTag: 'pdc_slms',
+        accentBg: '#FED7AA',
+        metricLabel: 'Em andamento',
+        title: 'PDC · SLMs e Multiagentes',
+        category: 'ia',
+        categoryLabel: 'SLMs & Benchmarks Agênticos',
+        period: '2026 – 2027',
+        institution: 'CEIA/UFG · Em Andamento',
+        summary: 'Pesquisa e desenvolvimento voltados para o uso de Small Language Models (SLMs) em arquiteturas computacionais abertas, sistemas multiagentes hierárquicos (framework ReAct e MCP) e governança de dados em conformidade com a LGPD.',
+        highlights: [
+          'Construção de base a partir de artefatos e leituras durante seleção e iniciação do estudo dos papers de fine-tuning e benchmarking que serão reproduzidos.'
+        ],
+        tech: ['Python', 'BFCL / IFEval'],
+        links: [
+          { label: 'Apresentações Fase Nivelamento', url: 'https://github.com/ceia-pdc-slms/capacitacao-benchmarks-agentes/tree/main/apresentacoes', type: 'GitHub' },
+           { label: 'Repositório do Projeto', url: 'https://github.com/ceia-pdc-slms/capacitacao-benchmarks-agentes', type: 'GitHub' },
+        ]
+      },
+      {
+        id: 'sidcc',
+        folderTag: 'sidcc',
+        accentBg: '#BFDBFE',
+        metricLabel: 'Go + PostgreSQL',
+        title: 'SIDCC — Dados do Câncer Cervical',
+        categories: ['dados', 'fullstack'],
+        categoryLabel: 'Full Stack & Saúde Digital',
+        period: '2025',
+        institution: 'Projeto Integrador · UFG',
+        summary: 'Sistema web voltado a unidades de saúde para estruturação e rastreabilidade de fichas citopatológicas e histórico clínico de pacientes no rastreamento do câncer cervical.',
+        highlights: [
+          'Desenvolvimento da interface do SIDCC (Sistema Integrado de Dados para o Câncer do Colo do Útero), com HTML, CSS e JavaScript.',
+          'Elaboração das páginas institucionais e de suporte (FAQ, SAC, termos de uso e política de privacidade), em versões para usuário logado e não logado.',
+          'Implementação das telas de ficha citopatológica, prevenção, resultados de exame e agendamento, com apoio em Go no backend.'
+        ],
+        tech: ['Go (Golang)', 'PostgreSQL', 'JavaScript', 'HTML', 'CSS'],
+        links: [
+          { label: 'Repositório do Projeto', url: 'https://github.com/elisacorreia/SIDCC-Sistema_Integrado_de_Dados_do_Cancer_Cervical', type: 'GitHub' },
+          { label: 'Sistema Integrado de Dados Do Cancêr Cervical', url: 'https://projeto-integrador-bo2d.onrender.com/', type: 'Site' },
+        ]
+      },
+      {
+        id: 'kroma',
+        folderTag: 'kroma',
+        accentBg: '#D9F99D',
+        metricLabel: 'Banco de Dados · DER',
+        title: 'Sistema Kroma — Monitoramento de Biorreatores',
+        category: 'dados',
+        categoryLabel: 'Bancos de Dados',
+        period: '2026',
+        institution: 'Banco de Dados· ES/UFG',
+        summary: 'Projeto lógico conceitual do banco de dados de um sistema voltado à camada de dados em Biotecnologia Aplicada: persistência, auditoria e observabilidade de cultivos biológicos, com séries temporais de sensores, gestão de lotes e alertas de anomalias.',
+        highlights: [
+          'Modelagem lógica conceitual do banco, com DER, dicionário de dados, requisitos e regras de negócio documentados.',
+          'Registro de séries temporais de sensores, gestão de lotes e emissão de alertas de anomalias.',
+          'Protótipo navegável com as telas de cadastro de lote, dashboard de monitoramento e relatório de rastreabilidade.'
+        ],
+        tech: ['Modelagem de dados', 'DER', 'Séries temporais', 'Protótipo'],
+        links: [
+          { label: 'Protótipo Navegável', url: 'https://prototipo-kroma.lovable.app/', type: 'Lovable' },
+          { label: 'Repositório do Projeto', url: 'https://github.com/elisacorreia/Kroma', type: 'GitHub' },
+          ]
+      },
+      
+            {
+        id: 'divaapp',
+        folderTag: 'divaapp',
+        accentBg: '#FBCFE8',
+        metricLabel: 'Java · POO',
+        title: 'DivaApp — Gestão de Loja de Moda',
+        category: 'fullstack',
+        categoryLabel: 'Desenvolvimento Java & POO',
+        period: '2026',
+        institution: 'Programação Orientada a Objetos · ES/UFG',
+        summary: 'Aplicação Java Desktop para gerenciar clientes, produtos (roupas e calçados) e pedidos de venda, com dados salvos em arquivos locais e interface gráfica feita com JOptionPane. Projeto em grupo, desenvolvido a partir de especificação, casos de uso e diagrama de classes UML.',
+        highlights: [
+          'CRUD completo de clientes, produtos e pedidos, com IDs automáticos e coleções em ArrayList.',
+          'Modelo orientado a objetos com classe abstrata Produto e polimorfismo entre Roupa e Calçado.',
+          'Persistência por serialização binária, exceções customizadas (estoque, CPF, entidade não encontrada), testes funcionais e documentação em Javadoc.'
+        ],
+        tech: ['Java', 'POO', 'UML', 'Serialização', 'Javadoc', 'Maven'],
+        links: [
+          { label: 'Repositório do Projeto', url: 'https://github.com/elisacorreia/DivaApp', type: 'GitHub' }
+        ]
+      }
+    ];
+ 
+
+    let currentSkillCategory = 'all';
+    let currentProjectCategory = 'all';
+    let currentProjectSearch = '';
+
+    // =========================================================================
+    // 2. NAVEGAÇÃO & TEXTURA DO CABEÇALHO
+    // =========================================================================
+    function scrollToSection(id) {
+      if (id === 'inicio') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const el = document.getElementById(id);
+      if (!el) return;
+      const nav = document.querySelector('nav');
+      const navHeight = nav ? nav.offsetHeight : 64;
+      const extraGap = (id === 'trajetoriaTitulo') ? 28 : 0;
+      const targetY = el.getBoundingClientRect().top + window.scrollY - navHeight - extraGap;
+      window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    function setHeaderTexture(mode) {
+      const header = document.getElementById('inicio');
+      const imgWrapper = document.getElementById('headerBgImageWrapper');
+      const modes = ['paper', 'grid', 'dots'];
+
+      modes.forEach(m => {
+        const btn = document.getElementById('texBtn-' + m);
+        if (!btn) return;
+        btn.className = (m === mode)
+          ? 'px-2.5 py-0.5 rounded-full font-bold bg-ink text-white transition-all'
+          : 'px-2.5 py-0.5 rounded-full font-medium text-ink/75 hover:bg-black/5 transition-all';
+      });
+
+      header.classList.remove('header-texture-paper', 'header-texture-grid', 'header-texture-dots');
+      if (mode === 'paper') {
+        header.classList.add('header-texture-paper');
+        imgWrapper.className = 'absolute inset-0 pointer-events-none transition-opacity duration-500 opacity-15';
+      } else if (mode === 'grid') {
+        header.classList.add('header-texture-grid');
+        imgWrapper.className = 'absolute inset-0 pointer-events-none transition-opacity duration-500 opacity-25';
+      } else {
+        header.classList.add('header-texture-dots');
+        imgWrapper.className = 'absolute inset-0 pointer-events-none transition-opacity duration-500 opacity-10';
+      }
+    }
+
+    // =========================================================================
+    // 3. HABILIDADES (SOBRE MIM)
+    // =========================================================================
+    function filterSkills(category) {
+      currentSkillCategory = category;
+      document.querySelectorAll('[data-skill-btn]').forEach(btn => {
+        const active = btn.getAttribute('data-skill-btn') === category;
+        btn.className = active
+          ? 'px-3 py-1.5 text-xs font-bold uppercase tracking-wider bg-ink text-white border border-ink transition-all'
+          : 'px-3 py-1.5 text-xs font-semibold uppercase tracking-wider bg-white text-ink border border-ink/30 hover:border-ink transition-all';
+      });
+      renderSkills();
+    }
+
+    function renderSkills() {
+  const container = document.getElementById('skillsGrid');
+  if (!container) return;
+  const filtered = currentSkillCategory === 'all'
+    ? SKILLS_DATA
+    : SKILLS_DATA.filter(s => s.category === currentSkillCategory);
+
+  container.innerHTML = filtered.map(skill => `
+    <div class="p-3.5 bg-white border-[1.5px] border-ink/80 hover:bg-skybox/25 transition-colors">
+      <div class="flex items-center justify-between gap-2 mb-1">
+        <span class="font-bold text-xs sm:text-sm text-ink">${skill.title}</span>
+      </div>
+      <p class="text-xs text-ink/70 leading-relaxed">${skill.subtitle}</p>
+    </div>
+  `).join('');
+}
+
+    // =========================================================================
+    // 4. PROJETOS EM DESTAQUE + MODAL
+    // =========================================================================
+    function setProjectCategory(category) {
+      currentProjectCategory = category;
+      document.querySelectorAll('[data-proj-cat]').forEach(btn => {
+        const active = btn.getAttribute('data-proj-cat') === category;
+        btn.className = active
+          ? 'px-4 py-2 text-xs font-bold uppercase tracking-wider bg-ink text-white border-[1.5px] border-ink transition-all'
+          : 'px-4 py-2 text-xs font-bold uppercase tracking-wider bg-white text-ink border-[1.5px] border-ink/30 hover:border-ink transition-all';
+      });
+      renderProjects();
+    }
+
+    function handleProjectSearch(query) {
+      currentProjectSearch = (query || '').trim().toLowerCase();
+      renderProjects();
+    }
+
+    function renderProjects() {
+      const container = document.getElementById('projectsGrid');
+      if (!container) return;
+
+      const filtered = PROJECTS_DATA.filter(p => {
+        const cats = p.categories || [p.category];
+        const matchesCat = currentProjectCategory === 'all' || cats.includes(currentProjectCategory);
+        const haystack = (p.title + ' ' + p.summary + ' ' + p.tech.join(' ') + ' ' + p.institution).toLowerCase();
+        const matchesQuery = !currentProjectSearch || haystack.includes(currentProjectSearch);
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full p-10 bg-white border-[1.5px] border-ink text-center space-y-3">
+            <p class="text-sm font-bold text-ink">Nenhum projeto encontrado para esse filtro.</p>
+            <button type="button" onclick="setProjectCategory('all'); document.getElementById('projectSearchInput').value=''; handleProjectSearch('');" class="px-4 py-2 text-xs font-bold uppercase tracking-wider bg-ink text-white">
+              Limpar Filtros
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(proj => `
+        <article class="editorial-card flex flex-col justify-between overflow-hidden">
+          <div>
+            <!-- Moldura Visual Editorial no topo do card (inspirada nos 3 quadros da referência) -->
+            <div class="border-b-[1.5px] border-ink p-4 relative" style="background-color: ${proj.accentBg};">
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2 py-0.5 bg-white border border-ink text-[10px] font-mono font-bold uppercase text-ink">${proj.folderTag}</span>
+                <span class="text-[11px] font-mono font-bold text-ink/80">${proj.period}</span>
+              </div>
+              <div class="bg-white border border-ink p-3 shadow-sm">
+                <div class="flex items-center gap-1.5 mb-2 pb-1.5 border-b border-ink/15">
+                  <span class="w-2 h-2 rounded-full bg-[#FF5F56]"></span>
+                  <span class="w-2 h-2 rounded-full bg-[#FFBD2E]"></span>
+                  <span class="w-2 h-2 rounded-full bg-[#27C93F]"></span>
+                  <span class="ml-auto font-mono text-[10px] font-bold text-ink/70">${proj.metricLabel}</span>
+                </div>
+                <div class="flex flex-wrap gap-1">
+                  ${proj.tech.slice(0, 4).map(t => `<span class="px-1.5 py-0.5 text-[10px] font-mono bg-cream border border-ink/20 text-ink">${t}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Corpo Editorial do Card -->
+            <div class="p-5">
+              <h3 class="text-sm sm:text-base font-extrabold uppercase tracking-wide text-ink leading-snug mb-1.5">
+                ${proj.title}
+              </h3>
+              <p class="text-[11px] font-mono text-ink/60 mb-3">${proj.institution}</p>
+              <p class="text-xs text-ink/80 leading-relaxed mb-4">
+                ${proj.summary}
+              </p>
+            </div>
+          </div>
+
+          <div class="px-5 pb-5 pt-3 border-t border-ink/10 space-y-3">
+            <!-- Links Diretos -->
+            <div class="flex flex-wrap gap-1.5">
+              ${proj.links.slice(0, 2).map(link => `
+                <a href="${link.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold text-ink bg-skybox/65 hover:bg-skybox border border-ink/40 transition-colors">
+                  <span class="truncate max-w-[165px]">${link.label}</span>
+                  <span>↗</span>
+                </a>
+              `).join('')}
+            </div>
+
+            <button type="button" onclick="openProjectModal('${proj.id}')" class="w-full py-2 px-3 text-[11px] font-bold uppercase tracking-wider bg-cream hover:bg-ink hover:text-white text-ink border border-ink transition-colors">
+              Abrir Detalhes &amp; Links (${proj.links.length})
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openProjectModal(projectId) {
+      const proj = PROJECTS_DATA.find(p => p.id === projectId);
+      if (!proj) return;
+      const modal = document.getElementById('projectModal');
+      const content = document.getElementById('projectModalContent');
+
+      content.innerHTML = `
+        <div class="space-y-5">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="px-2.5 py-0.5 text-xs font-mono font-bold border border-ink" style="background-color:${proj.accentBg};">${proj.folderTag}</span>
+              <span class="text-xs font-mono text-ink/65">${proj.period} · ${proj.institution}</span>
+            </div>
+            <h3 class="font-display-tight text-2xl sm:text-3xl uppercase text-ink">${proj.title}</h3>
+          </div>
+
+          <p class="text-sm text-ink/85 leading-relaxed">${proj.summary}</p>
+
+          <div class="p-4 bg-cream border-[1.5px] border-ink/80 space-y-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-ink">Entregas &amp; Resultados Verificados</h4>
+            <ul class="space-y-2">
+              ${proj.highlights.map(h => `
+                <li class="text-xs sm:text-sm text-ink/80 flex items-start gap-2">
+                  <span class="font-bold text-blue-600">→</span>
+                  <span>${h}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-ink/60 mb-2">Habilidades Utilizadas</h4>
+            <div class="flex flex-wrap gap-1.5">
+              ${proj.tech.map(t => `<span class="px-2.5 py-1 text-xs font-mono bg-blush border border-ink/25 text-ink">${t}</span>`).join('')}
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-ink/60 mb-2.5">Links </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${proj.links.map(link => `
+                <a href="${link.url}" target="_blank" rel="noopener noreferrer" class="p-3 bg-skybox/45 hover:bg-skybox border-[1.5px] border-ink flex items-center justify-between gap-2 transition-colors">
+                  <div class="min-w-0">
+                    <div class="text-xs font-bold text-ink truncate">${link.label}</div>
+                    <div class="text-[10px] font-mono text-ink/65">${link.type}</div>
+                  </div>
+                  <span class="text-xs font-bold text-ink shrink-0">↗</span>
+                </a>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('projectModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+
+    // =========================================================================
+    // 7. CONTATO & UTILITÁRIOS
+    // =========================================================================
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toastMessage');
+      if (!toast || !msgEl) return;
+      msgEl.textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg || 'Copiado!');
+        }).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || 'Copiado!');
+      } catch (err) {
+        showToast('Não foi possível copiar automaticamente.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function updateTemplateMessage() {
+      const topic = document.getElementById('contactTopic').value;
+      const bodyEl = document.getElementById('contactBody');
+      const name = document.getElementById('senderName').value || '';
+      const org = document.getElementById('senderOrg').value || '';
+      const intro = name ? `Olá Elisa, aqui é ${name}${org ? ' (' + org + ')' : ''}! ` : 'Olá Elisa! ';
+
+      if (topic.includes('Pesquisa')) {
+        bodyEl.value = intro + 'Vi suas pesquisas no CEIA/UFG sobre Agentes de Requisitos, SLMs e gostaria de trocar ideias sobre colaboração científica.';
+      } else if (topic.includes('Full Stack')) {
+        bodyEl.value = intro + 'Conheci seu portfólio de Engenharia de Software (projetos SIDCC em Go/PostgreSQL e Kroma) e gostaria de conversar sobre um projeto de desenvolvimento.';
+      } else if (topic.includes('Embaixadores')) {
+        bodyEl.value = intro + 'Vi sua atuação como Embaixadora Estudantil do Google 2026 na UFG e gostaria de convidar você para uma oficina/encontro sobre Google Gemini.';
+      } else {
+        bodyEl.value = intro + 'Vi seu portfólio de Engenharia de Software e seus projetos no CEIA/UFG e gostaria de conversar sobre uma oportunidade na área.';
+      }
+    }
+
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const org = document.getElementById('senderOrg').value.trim();
+      const topic = document.getElementById('contactTopic').value;
+      const body = document.getElementById('contactBody').value.trim();
+
+      const subject = encodeURIComponent(`[Portfólio] ${topic}${org ? ' - ' + org : ''}`);
+      const fullBody = encodeURIComponent(`${body}\n\n---\nEnviado por: ${name}${org ? ' (' + org + ')' : ''}`);
+      window.open(`mailto:elisa.correia.visconde@gmail.com?subject=${subject}&body=${fullBody}`, '_blank');
+      showToast('Abrindo cliente de e-mail para elisa.correia.visconde@gmail.com');
+    }
+
+    function copyPreparedMessage() {
+      const body = document.getElementById('contactBody').value.trim();
+      copyText(body, 'Mensagem copiada para a área de transferência!');
+    }
+
+    window.addEventListener('click', (e) => {
+      const modal = document.getElementById('projectModal');
+      if (e.target === modal) closeProjectModal();
+    });
+
+    // =========================================================================
+    // 2B. LINHA DO TEMPO HORIZONTAL — CÁLCULO DE ESCALA, TRILHAS E INTERAÇÃO
+    // =========================================================================
+    function setTimelineHighlight(index, isLockToggle) {
+      const wrapper = document.getElementById('trajetoriaWrapper');
+      if (!wrapper) return;
+
+      if (isLockToggle) {
+        lockedTimelineIndex = (lockedTimelineIndex === index) ? null : index;
+      }
+
+      const activeIdx = (index !== null && index !== undefined) ? index : lockedTimelineIndex;
+      const items = wrapper.querySelectorAll('[data-tl-idx]');
+
+      if (activeIdx === null || activeIdx === undefined) {
+        wrapper.classList.remove('has-active');
+        items.forEach(el => {
+          el.classList.remove('is-active');
+          if (el.hasAttribute('aria-pressed')) el.setAttribute('aria-pressed', 'false');
+        });
+        return;
+      }
+
+      wrapper.classList.add('has-active');
+      items.forEach(el => {
+        const match = Number(el.getAttribute('data-tl-idx')) === activeIdx;
+        el.classList.toggle('is-active', match);
+        if (el.hasAttribute('aria-pressed')) {
+          el.setAttribute('aria-pressed', match ? 'true' : 'false');
+        }
+      });
+    }
+
+    function clearTimelineHover() {
+      setTimelineHighlight(lockedTimelineIndex, false);
+    }
+
+    function handleTimelineKeydown(event, index) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        setTimelineHighlight(index, true);
+      } else if (event.key === 'Escape') {
+        lockedTimelineIndex = null;
+        setTimelineHighlight(null, false);
+      }
+    }
+
+    function renderTimeline() {
+      const canvas = document.getElementById('timelineCanvas');
+      const cardsEl = document.getElementById('timelineCards');
+      if (!canvas || !cardsEl || !Array.isArray(TRAJETORIA_DATA) || TRAJETORIA_DATA.length === 0) return;
+
+      // 1) Normalização de datas e cálculo de duração visual
+      const normalized = TRAJETORIA_DATA.map((item, idx) => {
+        const emAndamento = String(item.fim).toLowerCase() === 'atual';
+        const inicioNum = Number(item.inicio);
+        let fimNum = emAndamento ? Math.max(inicioNum + 1, 2027) : Number(item.fim);
+        if (isNaN(fimNum) || fimNum < inicioNum) fimNum = inicioNum;
+        // Atividades de 1 único ano (ex.: 2026–2026) recebem extensão mínima proporcional de 0.78 ano
+        const fimVisual = (fimNum === inicioNum) ? (inicioNum + 0.78) : fimNum;
+        return {
+          ...item,
+          idx,
+          emAndamento,
+          inicioVisual: inicioNum,
+          fimVisual,
+          duracao: fimVisual - inicioNum
+        };
+      });
+
+      // 2) Escala automática de anos
+      const anoMin = Math.floor(Math.min(...normalized.map(i => i.inicioVisual)));
+      const anoMax = Math.ceil(Math.max(...normalized.map(i => i.fimVisual)));
+      const amplitude = Math.max(1, (anoMax - anoMin) + 0.65); // respiro à direita antes da seta
+      const padLeft = 3;   // 3% de margem esquerda
+      const usableW = 92;  // 92% de largura útil
+
+      const toPercent = (yearVal) => padLeft + ((yearVal - anoMin) / amplitude) * usableW;
+
+      // 3) Alocação automática em trilhas sem sobreposição (Interval Packing guloso)
+      // Ordena por início crescente; em empate, maior duração primeiro para ficar mais perto do eixo
+      const ordered = [...normalized].sort((a, b) => {
+        if (a.inicioVisual !== b.inicioVisual) return a.inicioVisual - b.inicioVisual;
+        return b.duracao - a.duracao;
+      });
+
+      const trackEnds = [];
+      const minGap = 0.14; // folga horizontal mínima entre atividades na mesma trilha
+      ordered.forEach(item => {
+        let assignedTrack = -1;
+        for (let t = 0; t < trackEnds.length; t++) {
+          if (trackEnds[t] + minGap <= item.inicioVisual) {
+            assignedTrack = t;
+            break;
+          }
+        }
+        if (assignedTrack === -1) {
+          assignedTrack = trackEnds.length;
+          trackEnds.push(item.fimVisual);
+        } else {
+          trackEnds[assignedTrack] = item.fimVisual;
+        }
+        item.trilha = assignedTrack;
+      });
+
+      const numTracks = Math.max(1, trackEnds.length);
+      const trackStep = 48; // altura por trilha em px
+      const axisY = numTracks * trackStep + 22; // posição Y do eixo principal pontilhado
+      const totalHeight = axisY + 46; // espaço abaixo para os anos
+
+      // 4) Marcações de anos no eixo
+      const years = [];
+      for (let y = anoMin; y <= anoMax; y++) years.push(y);
+
+      const yearsHtml = years.map(y => {
+        const x = toPercent(y);
+        return `
+          <div class="absolute flex flex-col items-center -translate-x-1/2" style="left: ${x}%; top: ${axisY - 5}px;">
+            <span class="w-[2px] h-2.5 bg-ink"></span>
+            <span class="mt-2 font-mono text-xs font-bold text-ink tracking-wider">${y}</span>
+          </div>
+        `;
+      }).join('');
+
+      // 5) Sublinhas de duração, hastes verticais e pontos marcadores no eixo
+      const sublinesHtml = ordered.map(item => {
+        const leftPct = toPercent(item.inicioVisual);
+        const widthPct = Math.max(8, ((item.fimVisual - item.inicioVisual) / amplitude) * usableW);
+        const barTop = axisY - (item.trilha + 1) * trackStep;
+        const stemTop = barTop + 32;
+        const stemHeight = Math.max(8, axisY - stemTop);
+
+        const shortTitle = item.titulo.split('—')[0].trim();
+        const statusText = item.emAndamento ? 'em andamento' : `de ${item.inicio} a ${item.fim}`;
+        const ariaDesc = `${item.titulo}, ${item.badge} (${statusText}). Pressione Enter para destacar.`;
+
+        return `
+          <!-- Haste vertical ligando a sublinha ao eixo pontilhado -->
+          <div
+            data-tl-idx="${item.idx}"
+            class="timeline-stem absolute pointer-events-none"
+            style="left: ${leftPct}%; top: ${stemTop}px; height: ${stemHeight}px; width: 2px; background-color: #141414;"
+          ></div>
+
+          <!-- Marcador circular colorido sobre o eixo principal -->
+          <div
+            data-tl-idx="${item.idx}"
+            class="timeline-dot absolute -translate-x-1/2 -translate-y-1/2 pointer-events-none rounded-full"
+            style="left: ${leftPct}%; top: ${axisY}px; width: 14px; height: 14px; background-color: ${item.cor}; border: 2px solid #141414; z-index: 15;"
+          ></div>
+
+          <!-- Sublinha proporcional de duração (focável e interativa) -->
+          <div
+            role="button"
+            tabindex="0"
+            aria-pressed="false"
+            aria-label="${ariaDesc}"
+            data-tl-idx="${item.idx}"
+            onmouseenter="setTimelineHighlight(${item.idx}, false)"
+            onmouseleave="clearTimelineHover()"
+            onfocus="setTimelineHighlight(${item.idx}, false)"
+            onblur="clearTimelineHover()"
+            onclick="setTimelineHighlight(${item.idx}, true)"
+            onkeydown="handleTimelineKeydown(event, ${item.idx})"
+            class="timeline-subline absolute h-8 px-2.5 flex items-center justify-between gap-2 cursor-pointer"
+            style="left: ${leftPct}%; width: ${widthPct}%; top: ${barTop}px; background-color: ${item.cor}; z-index: 20;"
+          >
+            <span class="text-[11px] font-extrabold text-ink truncate">${shortTitle}</span>
+            <span class="flex items-center gap-1 shrink-0">
+              <span class="font-mono text-[10px] font-bold text-ink/90">${item.badge}</span>
+              ${item.emAndamento ? '<span class="px-1 py-0.5 text-[9px] font-mono font-bold bg-ink text-white leading-none">EM ANDAMENTO →</span>' : ''}
+            </span>
+          </div>
+        `;
+      }).join('');
+
+      canvas.style.height = totalHeight + 'px';
+      canvas.innerHTML = `
+        <!-- Eixo principal pontilhado com seta na ponta direita -->
+        <div class="absolute left-0 right-2 flex items-center pointer-events-none" style="top: ${axisY - 1}px; z-index: 10;">
+          <div class="w-full border-t-2 border-dashed border-ink"></div>
+          <svg class="w-3.5 h-3.5 text-ink -ml-1 shrink-0" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+            <path d="M2 1.5L10.5 6L2 10.5V1.5Z"/>
+          </svg>
+        </div>
+
+        ${yearsHtml}
+        ${sublinesHtml}
+      `;
+
+      // 6) Cards de descrição sincronizados por cor (ordem original do array)
+      cardsEl.innerHTML = normalized.map(item => {
+        const statusText = item.emAndamento ? 'em andamento' : `período ${item.badge}`;
+        const ariaDesc = `${item.titulo}, ${statusText}. ${item.descricao}`;
+        return `
+          <article
+            role="button"
+            tabindex="0"
+            aria-pressed="false"
+            aria-label="${ariaDesc}"
+            data-tl-idx="${item.idx}"
+            onmouseenter="setTimelineHighlight(${item.idx}, false)"
+            onmouseleave="clearTimelineHover()"
+            onfocus="setTimelineHighlight(${item.idx}, false)"
+            onblur="clearTimelineHover()"
+            onclick="setTimelineHighlight(${item.idx}, true)"
+            onkeydown="handleTimelineKeydown(event, ${item.idx})"
+            class="timeline-card bg-white border-[1.5px] border-ink/85 flex flex-col cursor-pointer shadow-[3px_3px_0px_rgba(20,20,20,0.08)]"
+          >
+            <!-- Faixa de cor vinculada à sublinha -->
+            <div class="h-2.5 w-full border-b-[1.5px] border-ink" style="background-color: ${item.cor};"></div>
+            <div class="p-4 flex-1 flex flex-col">
+              <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
+                <span class="px-2 py-0.5 text-[11px] font-mono font-bold text-ink border border-ink/40" style="background-color: ${item.cor};">
+                  ${item.badge}
+                </span>
+                ${item.emAndamento ? '<span class="px-1.5 py-0.5 text-[10px] font-mono font-bold uppercase bg-ink text-white">Em andamento →</span>' : ''}
+              </div>
+              <h4 class="font-bold text-sm text-ink leading-snug">${item.titulo}</h4>
+              <p class="text-xs text-ink/75 mt-1.5 leading-relaxed">${item.descricao}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTimeline();
+      renderSkills();
+      renderProjects();
+      if (window.lucide) window.lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
