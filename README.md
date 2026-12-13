@@ -43,6 +43,7 @@ O site é publicado com o **GitHub Pages**, a partir da branch `main`.
 
 - E-mail: elisa.correia.visconde@gmail.com
 - LinkedIn: https://www.linkedin.com/in/elisa-correia-visconde
+  
 - GitHub: https://github.com/elisacorreia
 
 ---
