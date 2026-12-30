@@ -527,7 +527,7 @@
       <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-10">
         <div class="flex flex-wrap justify-center gap-2" id="projectCategoryTabs">
           <button type="button" onclick="setProjectCategory('all')" data-proj-cat="all" class="px-4 py-2 text-xs font-bold uppercase tracking-wider bg-ink text-white border-[1.5px] border-ink transition-all">
-            Todos (5)
+            Todos (6)
           </button>
           <button type="button" onclick="setProjectCategory('ia')" data-proj-cat="ia" class="px-4 py-2 text-xs font-bold uppercase tracking-wider bg-white text-ink border-[1.5px] border-ink/30 hover:border-ink transition-all">
             IA &amp; Multiagentes (2)
@@ -536,7 +536,7 @@
             Dados (2)
           </button>
           <button type="button" onclick="setProjectCategory('fullstack')" data-proj-cat="fullstack" class="px-4 py-2 text-xs font-bold uppercase tracking-wider bg-white text-ink border-[1.5px] border-ink/30 hover:border-ink transition-all">
-            Desenvolvimento (2)
+            Desenvolvimento (3)
           </button>
         </div>
 
@@ -787,6 +787,27 @@
 
     const PROJECTS_DATA = [
       {
+        id: 'bloom',
+        folderTag: 'bloom',
+        accentBg: '#701C40',
+        metricLabel: 'Engenharia de Requisitos',
+        title: 'Bloom — Beauty Booking System',
+        category: 'fullstack',
+        categoryLabel: 'Desenvolvimento Full Stack',
+        period: 'Em desenvolvimento',
+        institution: 'Projeto autoral',
+        summary: 'Sistema web de agendamento para salões de beleza. A proposta é combinar vários serviços em uma única visita e reduzir o tempo no salão com procedimentos que podem acontecer ao mesmo tempo.',
+        highlights: [
+          'Estou definindo os requisitos para clientes e administradores do salão.',
+          'O agendamento levará em conta as preferências do cliente e os horários disponíveis de cada profissional.',
+          'O sistema identificará quais procedimentos podem ocorrer em paralelo para sugerir uma visita mais curta.'
+        ],
+        tech: ['Go', 'PostgreSQL', 'JavaScript', 'HTML5', 'CSS3'],
+        links: [
+          { label: 'Repositório do Projeto', url: 'https://github.com/elisacorreia/Bloom-Beauty-Booking-System', type: 'GitHub' }
+        ]
+      },
+      {
         id: 'ai4se',
         folderTag: 'pdc_ai4es',
         accentBg: '#FBCFE8',
@@ -838,7 +859,7 @@
         categories: ['dados', 'fullstack'],
         categoryLabel: 'Full Stack & Saúde Digital',
         period: '2025',
-        institution: 'Projeto Integrador · UFG',
+        institution: 'Projeto Integrador · ES/UFG',
         summary: 'Sistema web voltado a unidades de saúde para estruturação e rastreabilidade de fichas citopatológicas e histórico clínico de pacientes no rastreamento do câncer cervical.',
         highlights: [
           'Desenvolvimento da interface do SIDCC (Sistema Integrado de Dados para o Câncer do Colo do Útero), com HTML, CSS e JavaScript.',
@@ -860,7 +881,7 @@
         category: 'dados',
         categoryLabel: 'Bancos de Dados',
         period: '2026',
-        institution: 'Banco de Dados· ES/UFG',
+        institution: 'Banco de Dados · ES/UFG',
         summary: 'Projeto lógico conceitual do banco de dados de um sistema voltado à camada de dados em Biotecnologia Aplicada: persistência, auditoria e observabilidade de cultivos biológicos, com séries temporais de sensores, gestão de lotes e alertas de anomalias.',
         highlights: [
           'Modelagem lógica conceitual do banco, com DER, dicionário de dados, requisitos e regras de negócio documentados.',
@@ -877,7 +898,7 @@
             {
         id: 'divaapp',
         folderTag: 'divaapp',
-        accentBg: '#FBCFE8',
+        accentBg: '#DA5B72',
         metricLabel: 'Java · POO',
         title: 'DivaApp — Gestão de Loja de Moda',
         category: 'fullstack',
